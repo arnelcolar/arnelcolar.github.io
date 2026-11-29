@@ -11,7 +11,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;font-family:ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;min-height:100vh}
 #view{border-left:1px solid var(--line)}
-.panel{width:384px;flex:none;display:flex;flex-direction:column;background:var(--bg);max-height:100vh;overflow:hidden}
+.panel{width:384px;flex:none;display:flex;flex-direction:column;background:var(--bg);max-height:100vh;overflow:hidden;overflow:clip}
 .panel-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:24px 22px 20px;scrollbar-width:thin;scrollbar-color:transparent transparent}
 .panel-body:hover{scrollbar-color:rgba(83,46,38,.28) transparent}
 .panel-body.scrolling{scrollbar-color:rgba(83,46,38,.42) transparent}
@@ -42,11 +42,11 @@ body{margin:0;font-family:ui-rounded,system-ui,-apple-system,'Segoe UI',Roboto,s
 #realRow>.btn{flex:1 1 100%;justify-content:flex-start}
 #topRow>.btn{flex:1 1 calc(50% - 4px)}
 #frostRow{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
-.sw{width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;transition:transform .1s;background-clip:padding-box;box-shadow:inset 0 0 0 1px rgba(83,46,38,.35),0 1px 2px rgba(83,46,38,.12)}
+.sw{width:100%;height:auto;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;transition:transform .1s;background-clip:padding-box;box-shadow:inset 0 0 0 1px rgba(83,46,38,.55),0 1px 2px rgba(83,46,38,.12)}
 .sw:hover{transform:scale(1.06)}
-.sw.active{box-shadow:inset 0 0 0 1px rgba(83,46,38,.35),0 0 0 3px var(--ink),0 0 0 6px var(--card)}
+#frostRow .sw.active{box-shadow:inset 0 0 0 1px rgba(83,46,38,.55),0 0 0 3px var(--ink),0 0 0 6px var(--card)}
 select,input[type=text]{width:100%;padding:13px 15px;border-radius:10px;border:1px solid var(--line-strong);font-size:15px;background:var(--card);color:var(--ink);font-family:inherit}
-select:focus,input[type=text]:focus{outline:none;border-color:var(--brand-strong);box-shadow:0 0 0 3px rgba(177,91,117,.30)}
+select:focus,input[type=text]:focus{outline:2px solid var(--brand-strong);outline-offset:1px;border-color:var(--brand-strong);box-shadow:0 0 0 3px rgba(177,91,117,.30)}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;background:transparent;margin:2px 0 0}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:999px;background:linear-gradient(90deg,var(--brand) 0 var(--fill,0%),#f1e3dd var(--fill,0%))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--brand-strong);border:3px solid var(--card);box-shadow:0 1px 4px rgba(83,46,38,.35)}
@@ -56,9 +56,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);letter-spacing:.02em;margin:2px 0 0}
 .mini{font-size:12px;line-height:1.4;color:var(--muted);margin-top:6px}
 label.switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:15px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-height:52px;box-shadow:var(--shadow)}
-.switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.switch{position:relative}
+.switch input{position:absolute;opacity:0;width:1px;height:1px;margin:0;top:10px;left:10px}
 .switch:focus-within .track{outline:3px solid var(--brand-strong);outline-offset:2px}
-.switch .track{flex:none;width:56px;height:32px;border-radius:999px;background:#d9c7bb;position:relative;transition:background .15s}
+.switch .track{flex:none;width:56px;height:32px;border-radius:999px;background:#d9c7bb;border:1px solid var(--line-strong);position:relative;transition:background .15s}
 .switch .knob{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:left .15s}
 .switch input:checked+.track{background:var(--brand-strong)}
 .switch input:checked+.track .knob{left:27px;background:#fff}
@@ -71,6 +72,7 @@ label.switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:1
 .up .upbtn{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--line-strong);border-radius:8px;background:var(--card);font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
 .up .upbtn:hover{background:#fdf3f5}
 .up .upname{font-size:12px;color:var(--muted)}
+.up:focus-within .upbtn{outline:2px solid var(--brand-strong);outline-offset:2px}
 #breakdown{font-size:11.5px;line-height:1.45;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #order{width:100%;margin-top:12px;background:var(--brand-strong);color:#fff;border:0;border-radius:10px;min-height:50px;padding:0 18px;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;cursor:pointer;transition:background .15s,transform .1s;box-shadow:0 2px 8px rgba(177,91,117,.30)}
 #order:hover{background:#9c4c64}
@@ -85,15 +87,16 @@ label.switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:1
 .hint{position:absolute;z-index:5;bottom:14px;left:50%;transform:translateX(-50%);font-size:12px;font-weight:500;color:var(--muted);background:rgba(255,255,255,.7);border:0;padding:8px 14px;border-radius:999px;pointer-events:none;white-space:nowrap;backdrop-filter:blur(6px)}
 #omodal{position:fixed;inset:0;z-index:100;display:none;align-items:flex-end;justify-content:center;background:rgba(59,43,35,.45);backdrop-filter:blur(3px)}
 #omodal.open{display:flex}
-#osheet{width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:16px 16px 0 0;padding:24px 20px 0;box-shadow:0 8px 24px rgba(0,0,0,.3);scrollbar-width:none;-ms-overflow-style:none}
-#osheet::-webkit-scrollbar{display:none}
+#osheet{width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:16px 16px 0 0;padding:24px 20px 0;box-shadow:0 8px 24px rgba(0,0,0,.3);scrollbar-width:thin;scrollbar-color:#c2a294 transparent}
+#osheet::-webkit-scrollbar{width:8px}
+#osheet::-webkit-scrollbar-thumb{background:#c2a294;border-radius:99px}
 #osheet h2{font-size:24px;font-weight:700;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}
 #osheet .sub{color:var(--muted);font-size:13px;margin:0 0 16px;line-height:1.45}
 #osheet .fl{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 6px}
 #osheet .fl:first-of-type{margin-top:18px}
 #opickNote a{color:#8a2a48;font-weight:700;white-space:nowrap}
 @media(max-width:420px){#osheet .orow:has(input){flex-direction:column;gap:0}}
-#osheet .orow:last-of-type{position:sticky;bottom:0;margin:26px -20px 0;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:3}
+#osheet .orow.actions{position:sticky;bottom:0;margin:26px -20px 0;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line);z-index:3}
 #omode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 #omode .btn{min-width:0}
 #oaddrWrap{margin-top:6px}
@@ -110,15 +113,15 @@ label.switch{display:flex;align-items:center;gap:12px;cursor:pointer;font-size:1
 .galcard span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;font-size:12px;font-weight:600;padding:7px 9px;line-height:1.35;margin-top:auto}
 .galcard:not(:has(img)){justify-content:center;background:linear-gradient(160deg,#fbeef2,#f6e3e8)}
 .galcard:not(:has(img)) span{margin:0;font-size:12.5px;padding:20px 12px}
-.galcard.active{outline:0;box-shadow:inset 0 0 0 2px var(--brand-strong),var(--shadow)}
+.galcard.active:not(:focus-visible){outline:0}box-shadow:inset 0 0 0 2px var(--brand-strong),var(--shadow)}
 .galcard:last-child{margin-right:28px}
 #slotGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}
 #slotGrid .btn{min-width:0}
-#slotGrid .btn:disabled{opacity:.55;text-decoration:line-through;cursor:not-allowed}
+#slotGrid .btn:disabled{opacity:.68;text-decoration:line-through;cursor:not-allowed}
 #osentText{margin-top:10px;line-height:1.6}
 #okbanner{display:none;position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:60;max-width:min(92vw,420px);background:#fff;border:1.5px solid var(--brand);border-radius:12px;padding:14px 20px;box-shadow:0 6px 24px rgba(0,0,0,.12);color:#8a2a48;font-size:14px;text-align:center}
-#osheet input,#osheet textarea{width:100%;padding:13px 15px;border-radius:8px;border:1px solid var(--line);font-size:15px;background:var(--bg);color:var(--ink);font-family:inherit}
-#osheet input:focus,#osheet textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 2px rgba(231,159,179,.35)}
+#osheet input,#osheet textarea{width:100%;padding:13px 15px;border-radius:8px;border:1px solid var(--line-strong);font-size:15px;background:var(--bg);color:var(--ink);font-family:inherit}
+#osheet input:focus,#osheet textarea:focus{outline:2px solid var(--brand-strong);outline-offset:1px;border-color:var(--brand-strong);box-shadow:0 0 0 2px rgba(177,91,117,.28)}
 #osheet textarea{min-height:70px;resize:vertical}
 #osum{background:#faf3ef;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:16px;font-size:12.5px;line-height:1.6}
 #osum b{color:var(--brand-dark)}
@@ -180,7 +183,7 @@ body{flex-direction:column;min-height:100dvh}
 <button class="btn" data-shape="heart">Heart</button>
 <button class="btn" data-shape="letter">Letter</button>
 </div>
-<div id="letterPick" style="display:none;margin-top:8px"><label>Letter or number (A-Z, 0-9): <input id="letterInput" value="A" maxlength="1" style="width:60px;text-transform:uppercase;text-align:center"></label>
+<div id="letterPick" style="display:none;margin-top:8px"><label>Letter or number (A-Z, 0-9): <input type="text" id="letterInput" value="A" maxlength="1" style="width:60px;text-transform:uppercase;text-align:center"></label>
 <div id="letterNote" class="mini">Single tier - letter cakes are baked as one layer.</div></div>
 
 <h2>Tiers</h2>
@@ -193,7 +196,7 @@ body{flex-direction:column;min-height:100dvh}
 </div>
 
 <h2>Size (base) <span class="val" id="sizeVal">8"</span></h2>
-<input type="range" id="size" min="6" max="16" step="2" value="8">
+<input type="range" id="size" aria-label="Cake width in inches" min="6" max="16" step="2" value="8">
 <div class="ticks"><span>6"</span><span>8"</span><span>10"</span><span>12"</span><span>14"</span><span>16"</span></div>
 
 <h2>Cake type (round multi-tier only)</h2>
@@ -202,10 +205,10 @@ body{flex-direction:column;min-height:100dvh}
 <button class="btn" data-real="bottom">Real bottom, dummy rest</button>
 <button class="btn" data-real="dummy">All dummy</button>
 </div>
-<div id="dummyNote" class="note" style="display:none">Dummy tiers are styrofoam — only real tiers get flavor & filling, and only real tiers are charged.</div>
+<div id="dummyNote" class="note" style="display:none">Dummy tiers are styrofoam. Flavor and filling only apply to real tiers. Every extra tier, real or dummy, adds ₱150 to stack.</div>
 
 <h2>Cake flavor</h2>
-<select id="flavor">
+<select id="flavor" aria-label="Flavor">
 <option value="vanilla" data-p="0">Vanilla +₱0</option>
 <option value="chocolate" data-p="150">Chocolate +₱150</option>
 <option value="redvelvet" data-p="200">Red Velvet +₱200</option>
@@ -219,7 +222,7 @@ body{flex-direction:column;min-height:100dvh}
 <div class="row" id="frostRow"></div>
 
 <h2>Filling</h2>
-<select id="filling">
+<select id="filling" aria-label="Filling">
 <option value="none" data-p="0">None</option>
 <option value="strawberry" data-p="120">Strawberry +₱120</option>
 <option value="ganache" data-p="120">Ganache +₱120</option>
@@ -228,20 +231,20 @@ body{flex-direction:column;min-height:100dvh}
 
 <h2>Candles (₱50 each) <span class="val" id="cVal">0</span></h2>
 <div style="margin-top:8px">
-<input type="range" id="candles" min="0" max="5" value="0" style="width:100%"></div>
+<input type="range" id="candles" aria-label="Number of candles" min="0" max="5" value="0" style="width:100%"></div>
 
 
 <h2>Topper</h2>
 <div class="row" id="topRow">
 <button class="btn active" data-top="none">None</button>
 <button class="btn" data-top="hbd">HBD +₱200</button>
-<button class="btn" data-top="custom">My topper</button>
+<button class="btn" data-top="custom">My topper +₱200</button>
 </div>
-<div class="note" id="topUpWrap" style="display:none">Send a photo of your topper and we place it for you. No fee for the upload itself.<br><br><span class="up"><input type="file" id="topUp" accept="image/*"><label class="upbtn" for="topUp">Choose photo</label><span class="upname" id="topUpName">No photo chosen</span></span></div>
+<div class="note" id="topUpWrap" style="display:none">Send a photo of your topper and we place it for you. The ₱200 is for placing it, the upload is free.<br><br><span class="up"><input type="file" id="topUp" accept="image/*"><label class="upbtn" for="topUp">Choose photo</label><span class="upname" id="topUpName">No photo chosen</span></span></div>
 
 <h2>Piped message on top +₱120</h2>
-<input type="text" id="msg" placeholder="e.g. Happy Birthday Ana!" maxlength="30">
-<div id="topNote">Message is piped on top — candles & topper turn off while it's there. Clear the message to bring them back.</div>
+<input type="text" id="msg" aria-label="Piped message on the cake" placeholder="e.g. Happy Birthday Ana!" maxlength="30">
+<div id="topNote" class="note">Message is piped on top — candles & topper turn off while it's there. Clear the message to bring them back.</div>
 
 <h2>Have a design photo?</h2>
 <div class="note">Show us a cake photo you like and we copy the look as close as we can. Free to send, priced when we confirm.<br><br><span class="up"><input type="file" id="designUp" accept="image/*"><label class="upbtn" for="designUp">Choose photo</label><span class="upname" id="designUpName">No photo chosen</span></span></div>
@@ -254,7 +257,7 @@ body{flex-direction:column;min-height:100dvh}
 </div>
 </div>
 
-<div id="view"><div class="wm"></div><div id="okbanner">Order sent. We will text you to confirm.</div>
+<div id="view"><div class="wm"></div><div id="okbanner" role="status" aria-live="polite">Order sent. We will text you to confirm.</div>
 <div class="hint">Drag to rotate • Scroll to zoom</div></div></div>
 
 <script type="module">
@@ -303,29 +306,29 @@ const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(36,1,0.1,200);cam.position.set(7.6,5.7,9.6);
 const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});
 ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.VSMShadowMap;
-ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.02;
+ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=1.06;
 ren.outputColorSpace=THREE.SRGBColorSpace;
 scene.environment=new THREE.PMREMGenerator(ren).fromScene(new RoomEnvironment(),0.04).texture;
-scene.environmentIntensity=0.3;
+scene.environmentIntensity=0.34;
 view.prepend(ren.domElement);
 const ctl=new OrbitControls(cam,ren.domElement);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI/2.1;ctl.target.set(0,2.35,0);
-scene.add(new THREE.HemisphereLight(0xfff7f2,0xe8cfc4,0.35));
-const sun=new THREE.DirectionalLight(0xfff1e0,2.7);sun.position.set(-4.8,9.2,5.4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
+scene.add(new THREE.HemisphereLight(0xfff7f2,0xe6c9bd,0.42));
+const sun=new THREE.DirectionalLight(0xfff1e0,3.0);sun.position.set(-4.8,9.2,5.4);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);
 sun.shadow.camera.left=-8.5;sun.shadow.camera.right=8.5;sun.shadow.camera.top=10;sun.shadow.camera.bottom=-3.5;
-sun.shadow.camera.near=1;sun.shadow.camera.far=30;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.02;sun.shadow.radius=22;sun.shadow.blurSamples=16;scene.add(sun);
+sun.shadow.camera.near=1;sun.shadow.camera.far=30;sun.shadow.bias=-0.0004;sun.shadow.normalBias=0.02;sun.shadow.radius=45;sun.shadow.blurSamples=16;scene.add(sun);
 const fill=new THREE.DirectionalLight(0xeef3ff,0.28);fill.position.set(7.0,4.0,3.0);scene.add(fill);
 const rim=new THREE.DirectionalLight(0xfff6ea,1.1);rim.position.set(2.5,4.5,-7.0);scene.add(rim);
 const bounce=new THREE.DirectionalLight(0xffe6d8,0.30);bounce.position.set(1.0,-3.0,4.5);scene.add(bounce);
 
 const fcv=document.createElement('canvas');fcv.width=fcv.height=256;
 const fcg=fcv.getContext('2d');const frg=fcg.createRadialGradient(128,128,8,128,128,128);
-frg.addColorStop(0,'rgba(255,251,247,1)');frg.addColorStop(0.5,'rgba(253,246,241,0.9)');frg.addColorStop(0.85,'rgba(250,241,235,0.45)');frg.addColorStop(1,'rgba(250,241,235,0)');
+frg.addColorStop(0,'rgba(255,247,240,1)');frg.addColorStop(0.5,'rgba(253,246,241,0.9)');frg.addColorStop(0.85,'rgba(250,241,235,0.45)');frg.addColorStop(1,'rgba(250,241,235,0)');
 fcg.fillStyle=frg;fcg.fillRect(0,0,256,256);
 const floorTex=new THREE.CanvasTexture(fcv);floorTex.colorSpace=THREE.SRGBColorSpace;
 const floor=new THREE.Mesh(new THREE.CircleGeometry(20,64),new THREE.MeshStandardMaterial({map:floorTex,roughness:0.92,metalness:0,envMapIntensity:0.12,transparent:true}));
 floor.rotation.x=-Math.PI/2;floor.position.y=-0.002;floor.receiveShadow=true;scene.add(floor);
 const boardMat=new THREE.MeshPhysicalMaterial({color:0xfff8f2,roughness:0.5,metalness:0,clearcoat:0.45,clearcoatRoughness:0.35,sheen:0.25,sheenColor:0xffffff,sheenRoughness:1,envMapIntensity:0.7});
-const aoTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const rg=g.createRadialGradient(64,64,10,64,64,64);rg.addColorStop(0,'rgba(90,60,50,0.55)');rg.addColorStop(0.62,'rgba(90,60,50,0.22)');rg.addColorStop(1,'rgba(90,60,50,0)');g.fillStyle=rg;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+const aoTex=(()=>{const c=document.createElement('canvas');c.width=c.height=128;const g=c.getContext('2d');const rg=g.createRadialGradient(64,64,10,64,64,64);rg.addColorStop(0,'rgba(90,60,50,0.70)');rg.addColorStop(0.62,'rgba(90,60,50,0.22)');rg.addColorStop(1,'rgba(90,60,50,0)');g.fillStyle=rg;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
 function contactAO(r){const ao=new THREE.Mesh(new THREE.CircleGeometry(r*1.18,48),new THREE.MeshBasicMaterial({map:aoTex,transparent:true,depthWrite:false}));ao.rotation.x=-Math.PI/2;ao.position.y=0.004;return ao;}
 
 let cake=new THREE.Group();scene.add(cake);
@@ -411,10 +414,41 @@ function makeFrostTexture(){
   const s=document.createElement('canvas');s.width=s.height=64;
   s.getContext('2d').drawImage(c,0,0,64,64);
   g.clearRect(0,0,256,256);g.drawImage(s,0,0,256,256);
-  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(10,4);t.anisotropy=4;
+  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(14,7);t.anisotropy=4;
+  return t;
+}
+function heightToNormal(src,strength){
+  const n=src.width,h=src.getContext('2d').getImageData(0,0,n,n).data;
+  const out=document.createElement('canvas');out.width=out.height=n;
+  const o=out.getContext('2d').createImageData(n,n);
+  const at=(x,y)=>{x=(x+n)%n;y=(y+n)%n;return h[(y*n+x)*4]/255;};
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    const dx=(at(x-1,y-1)+2*at(x-1,y)+at(x-1,y+1))-(at(x+1,y-1)+2*at(x+1,y)+at(x+1,y+1));
+    const dy=(at(x-1,y-1)+2*at(x,y-1)+at(x+1,y-1))-(at(x-1,y+1)+2*at(x,y+1)+at(x+1,y+1));
+    let nx=dx*strength,ny=dy*strength,nz=1;
+    const l=Math.hypot(nx,ny,nz);
+    const i=(y*n+x)*4;
+    o.data[i]=(nx/l*0.5+0.5)*255;o.data[i+1]=(ny/l*0.5+0.5)*255;o.data[i+2]=(nz/l*0.5+0.5)*255;o.data[i+3]=255;
+  }
+  out.getContext('2d').putImageData(o,0,0);
+  const t=new THREE.CanvasTexture(out);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(14,7);t.anisotropy=4;
+  return t;
+}
+function heightToRough(src){
+  const n=src.width,h=src.getContext('2d').getImageData(0,0,n,n).data;
+  const out=document.createElement('canvas');out.width=out.height=n;
+  const o=out.getContext('2d').createImageData(n,n);
+  for(let i=0;i<h.length;i+=4){
+    const v=0.72+h[i]/255*0.28;
+    o.data[i]=o.data[i+1]=o.data[i+2]=v*255;o.data[i+3]=255;
+  }
+  out.getContext('2d').putImageData(o,0,0);
+  const t=new THREE.CanvasTexture(out);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(14,7);t.anisotropy=4;
   return t;
 }
 const frostBump=makeFrostTexture();
+const frostNormal=heightToNormal(frostBump.image,2.2);
+const frostRough=heightToRough(frostBump.image);
 let cakeFont=null;
 new FontLoader().loadAsync('https://unpkg.com/three@0.160.0/examples/fonts/helvetiker_bold.typeface.json')
   .then(f=>{cakeFont=f;if(state.shape==='letter')build();refreshShapeLock();})
@@ -451,8 +485,8 @@ function build(){
     const tierDummy=state.shape==='round'&&(state.real==='dummy'||(state.real==='bottom'&&i>0));
     const smooth=state.finish==='fondant';
     const mat=smooth
-      ?new THREE.MeshPhysicalMaterial({color:new THREE.Color(state.frost).offsetHSL(0,0.06,0.04),roughness:0.5,metalness:0,clearcoat:0.55,clearcoatRoughness:0.22,sheen:0.12,sheenColor:0xffffff,sheenRoughness:1,envMapIntensity:0.7})
-      :new THREE.MeshPhysicalMaterial({color:new THREE.Color(state.frost).offsetHSL(0,0.12,0.05),roughness:0.62,metalness:0,clearcoat:0.25,clearcoatRoughness:0.55,sheen:0.5,sheenColor:0xffffff,sheenRoughness:0.9,bumpMap:frostBump,bumpScale:0.1,envMapIntensity:0.4});
+      ?new THREE.MeshPhysicalMaterial({color:new THREE.Color(state.frost).offsetHSL(0,0.06,0.04),roughness:0.5,metalness:0,clearcoat:0.55,clearcoatRoughness:0.22,sheen:0.12,sheenColor:0xffffff,sheenRoughness:1,normalMap:frostNormal,normalScale:new THREE.Vector2(0.12,0.12),roughnessMap:frostRough,envMapIntensity:0.78})
+      :new THREE.MeshPhysicalMaterial({color:new THREE.Color(state.frost).offsetHSL(0,0.08,0),roughness:0.62,metalness:0,clearcoat:0.25,clearcoatRoughness:0.55,sheen:0.5,sheenColor:0xffffff,sheenRoughness:0.9,bumpMap:frostBump,bumpScale:0.06,normalMap:frostNormal,normalScale:new THREE.Vector2(0.3,0.3),roughnessMap:frostRough,roughness:0.72,envMapIntensity:0.6});
     const m=new THREE.Mesh(tierGeo(state.shape,r,H,smooth),mat);
     m.position.y=y+H/2;m.castShadow=true;m.receiveShadow=true;cake.add(m);
     if(state.filling!=='none'&&!tierDummy){
@@ -538,6 +572,11 @@ function fitView(){
 
 const basePrice={6:1600,8:2100,10:3100,12:4100,14:5100,16:6100};
 const fondantFee={6:500,8:1000,10:1500,12:2000,14:2500,16:3000};
+function syncFinishLabel(){
+  const on=state.finish==='fondant';
+  document.getElementById('fondantSw').checked=on;
+  document.getElementById('finishLabel').textContent=on?'Fondant +₱'+fondantFee[state.size].toLocaleString('en-PH'):'Icing +₱0';
+}
 const flavorP={vanilla:0,chocolate:150,redvelvet:200,lemon:180};
 let shownTotal=null,priceTick=0;
 function setTotal(t){
@@ -588,19 +627,21 @@ function applyPreset(name){
   document.getElementById('size').value=state.size;document.getElementById('sizeVal').textContent=state.size+'"';
   document.querySelectorAll('#realRow .btn').forEach(b=>b.classList.toggle('active',b.dataset.real===state.real));
   document.getElementById('flavor').value=state.flavor;
-  document.getElementById('fondantSw').checked=state.finish==='fondant';document.getElementById('finishLabel').textContent=state.finish==='fondant'?'Fondant +₱500':'Icing +₱0';
+  syncFinishLabel();
   const fn=(frostings.find(f=>f[0]===state.frost)||['',state.frost])[1];document.getElementById('frostName').textContent=fn;
   frostRow.querySelectorAll('.sw').forEach(x=>x.classList.toggle('active',x.title===fn));
   document.getElementById('filling').value=state.filling;
   document.getElementById('candles').value=state.candles;document.getElementById('cVal').textContent=state.candles;
   document.querySelectorAll('#topRow .btn').forEach(b=>b.classList.toggle('active',b.dataset.top===state.topper));
   document.getElementById('msg').value=state.msg;
-  state.topFile=null;state.designFile=null;document.getElementById('topUpWrap').style.display=state.topper==='custom'?'block':'none';refreshShapeLock();refreshRealLock();refreshTopLock();build();price();
+  state.topFile=null;state.designFile=null;document.getElementById('topUp').value='';document.getElementById('designUp').value='';document.getElementById('topUpName').textContent='No photo chosen';document.getElementById('designUpName').textContent='No photo chosen';
+  ['topUp','designUp'].forEach(k=>{document.getElementById(k).value='';document.getElementById(k+'Name').textContent='No photo chosen';});
+  document.getElementById('topUpWrap').style.display=state.topper==='custom'?'block':'none';refreshShapeLock();refreshRealLock();refreshTopLock();build();price();
 }
 document.querySelectorAll('#galRow .galcard').forEach(b=>{b.setAttribute('aria-pressed','false');b.onclick=()=>{document.querySelectorAll('#galRow .galcard').forEach(x=>{x.classList.remove('active');x.setAttribute('aria-pressed','false');});b.classList.add('active');b.setAttribute('aria-pressed','true');applyPreset(b.dataset.preset);};});
-document.getElementById('fondantSw').onchange=e=>{state.finish=e.target.checked?'fondant':'icing';document.getElementById('finishLabel').textContent=e.target.checked?'Fondant +₱500':'Icing +₱0';build();price();};
+document.getElementById('fondantSw').onchange=e=>{state.finish=e.target.checked?'fondant':'icing';syncFinishLabel();build();price();};
 seg('realRow',b=>{state.real=b.dataset.real;refreshRealLock();});
-document.getElementById('size').oninput=e=>{state.size=+e.target.value;document.getElementById('sizeVal').textContent=state.size+'"';if(state.size===6){state.tiers=1;document.querySelectorAll('#tierRow .btn').forEach(x=>x.classList.toggle('active',x.dataset.tiers==='1'));}refreshShapeLock();refreshRealLock();build();price();};
+document.getElementById('size').oninput=e=>{state.size=+e.target.value;document.getElementById('sizeVal').textContent=state.size+'"';syncFinishLabel();if(state.size===6){state.tiers=1;document.querySelectorAll('#tierRow .btn').forEach(x=>x.classList.toggle('active',x.dataset.tiers==='1'));}refreshShapeLock();refreshRealLock();build();price();};
 seg('topRow',b=>{state.topper=b.dataset.top;document.getElementById('topUpWrap').style.display=state.topper==='custom'?'block':'none';});
 document.getElementById('topUp').onchange=e=>{const f=e.target.files[0];if(f)state.topFile=f;document.getElementById('topUpName').textContent=f?f.name:'No photo chosen';};
 document.getElementById('designUp').onchange=e=>{const f=e.target.files[0];if(f)state.designFile=f;document.getElementById('designUpName').textContent=f?f.name:'No photo chosen';};
@@ -609,6 +650,8 @@ document.getElementById('filling').onchange=e=>{state.filling=e.target.value;bui
 document.getElementById('candles').oninput=e=>{state.candles=+e.target.value;document.getElementById('cVal').textContent=e.target.value;build();price();};
 document.getElementById('msg').oninput=e=>{state.msg=e.target.value;refreshTopLock();build();price();};
 function refreshShapeLock(){
+  const lb=document.querySelector('#shapeRow .btn[data-shape="letter"]');
+  if(lb){lb.disabled=!cakeFont;lb.title=cakeFont?'':'Needs an internet connection to draw the letter';}
   const multi=state.shape==='round'&&state.size!==6;
   document.querySelectorAll('#tierRow .btn').forEach(b=>{b.disabled=!multi||(+b.dataset.tiers>1&&state.size===6&&state.shape==='round');});
   document.getElementById('letterPick').style.display=state.shape==='letter'?'block':'none';
@@ -775,7 +818,10 @@ async function checkSlot(){
   }catch(e){return true;}
 }
 document.getElementById('osend').onclick=async()=>{
-  const sendBtn=document.getElementById('osend');sendBtn.textContent='Sending...';
+  const sendBtn=document.getElementById('osend');
+  if(sendBtn.disabled)return;
+  const bail=(msg)=>{sendBtn.disabled=false;sendBtn.textContent='Send order';if(msg)alert(msg);};
+  sendBtn.disabled=true;sendBtn.textContent='Sending...';
   const nameEl=document.getElementById('oname'), phoneEl=document.getElementById('ophone');
   const name=nameEl.value.trim();
   const phone=phoneEl.value.trim();
@@ -783,14 +829,14 @@ document.getElementById('osend').onclick=async()=>{
   const addr=document.getElementById('oaddr').value.trim();
   const when=document.getElementById('owhen').value;
   const dayWord=mode==='deliver'?'delivery':'pickup';
-  if(!nameEl.checkValidity()){nameEl.reportValidity();sendBtn.textContent='Send order';return;}
-  if(!phoneEl.checkValidity()){phoneEl.reportValidity();sendBtn.textContent='Send order';return;}
-  if(!when){alert('Pick a '+dayWord+' day and time below.');sendBtn.textContent='Send order';return;}
+  if(!nameEl.checkValidity()){nameEl.reportValidity();bail();return;}
+  if(!phoneEl.checkValidity()){phoneEl.reportValidity();bail();return;}
+  if(!when){bail('Pick a '+dayWord+' day and time below.');return;}
   const whenDate=new Date(when+':00+08:00');
-  if(whenDate<(Date.now()+6*3600*1000)){alert('Cakes need at least 6 hours to bake and finish. Pick a later time, or message us for a rush order.');sendBtn.textContent='Send order';return;}
-  if(mode==='deliver'&&!addr){alert('Add your delivery address first.');return;}
-  if(mode==='deliver'&&document.getElementById('oestOut').dataset.toofar==='1'){alert('We cannot deliver that far by car. Contact us and we can work out an arrangement.');return;}
-  if(!(await checkSlot())){alert('That time is already booked. Pick another time.');return;}
+  if(whenDate<(Date.now()+6*3600*1000)){bail('Cakes need at least 6 hours to bake and finish. Pick a later time, or message us for a rush order.');return;}
+  if(mode==='deliver'&&!addr){bail('Add your delivery address first.');return;}
+  if(mode==='deliver'&&document.getElementById('oestOut').dataset.toofar==='1'){bail('We cannot deliver that far by car. Contact us and we can work out an arrangement.');return;}
+  if(!(await checkSlot())){bail('That time is already booked. Pick another time.');return;}
   const o=orderSummary();
   const est=document.getElementById('oestOut');
   const estLine=(mode==='deliver'&&est.dataset.fee)?(est.dataset.toofar==='1'?`\nDelivery: contact us for arrangement`:(est.dataset.free==='1'?`\nDelivery: FREE`:`\nDelivery est (sedan, car only): ~${est.dataset.km} km = around ₱${est.dataset.fee}. Estimate only, the Lalamove app amount counts`)):(mode==='deliver'?'\nDelivery fee (car only): the Lalamove app amount counts':'');
@@ -799,10 +845,9 @@ document.getElementById('osend').onclick=async()=>{
   try{
     if(UPL_URL&&(state.topFile||state.designFile)){
       const ups=[];
-      if(state.topFile){const r=await uplPhoto(state.topFile,'topper');ups.push(r&&r.ok?'topper photo saved: '+r.url:'topper photo FAILED to upload, customer sends manually');}
-      if(state.designFile){const r=await uplPhoto(state.designFile,'design');ups.push(r&&r.ok?'design photo saved: '+r.url:'design photo FAILED to upload, customer sends manually');}
+      if(state.topFile){const r=await uplPhoto(state.topFile,'topper');if(r&&r.ok)topUrl=r.url;ups.push(r&&r.ok?'topper photo saved: '+r.url:'topper photo FAILED to upload, customer sends manually');}
+      if(state.designFile){const r=await uplPhoto(state.designFile,'design');if(r&&r.ok)desUrl=r.url;ups.push(r&&r.ok?'design photo saved: '+r.url:'design photo FAILED to upload, customer sends manually');}
       uplNote='\nPhotos: '+ups.join(' | ');
-      if(r&&r.ok){if(kind==='topper')topUrl=r.url;else desUrl=r.url;}
     }else if(state.topFile||state.designFile){
       uplNote='\nPhotos: customer sends manually ('+[state.topFile&&state.topFile.name,state.designFile&&state.designFile.name].filter(Boolean).join(', ')+')';
     }
@@ -810,9 +855,8 @@ document.getElementById('osend').onclick=async()=>{
   const s=`CAKE ORDER\nName: ${name}\nPhone: ${phone}\n${mode==='deliver'?'Deliver to: '+addr+'\n':'Pickup at Jelyn\'s Bakeshop, Peace Village, Antipolo\n'}When: ${new Date(when).toLocaleString('en-PH')}\nCake: ${o.s} = ${document.getElementById('total').textContent}${estLine}${pinLink}${uplNote}`;
   sendBtn.textContent='Sending...';
   const saved=await logOrder({name,phone,mode,address:mode==='deliver'?addr:'',pin:(mode==='deliver'&&pinLat!=null)?('https://www.google.com/maps?q='+pinLat.toFixed(6)+','+pinLon.toFixed(6)):'',when,cake:o.s,total:document.getElementById('total').textContent,delivery:estLine.replace(/^\n/,'')+(pinLink?' |'+pinLink.replace(/^\n/,''):''),topperPhoto:topUrl||(state.topFile?state.topFile.name+' (manual)':''),designPhoto:desUrl||(state.designFile?state.designFile.name+' (manual)':'')});
-  sendBtn.textContent='Send order';
-  if(!saved){alert('Order could not be saved. Check your connection and try again, or message us directly.');return;}
-  navigator.clipboard?.writeText(s);
+  if(!saved){bail('Order could not be saved. Check your connection and try again, or message us directly.');return;}
+  try{await navigator.clipboard.writeText(s);}catch(e){}
   location.replace(location.pathname+'?sent=1');
 };
 const SHOP_LAT=14.6141,SHOP_LON=121.1932;
@@ -1010,7 +1054,7 @@ async function pickSug(i){
 }
 oaddr.addEventListener('input',()=>{
   pinLat=null;pinLon=null;pinName='';
-  document.getElementById('oestOut').dataset.fee='';
+  const eo=document.getElementById('oestOut');eo.dataset.fee='';eo.dataset.free='';eo.dataset.toofar='';eo.dataset.km='';
   clearTimeout(sugTimer);
   const q=oaddr.value.trim();
   if(q.length<3){hideSug();return;}
@@ -1028,7 +1072,7 @@ oaddr.addEventListener('keydown',e=>{
   if(e.key==='ArrowDown'){e.preventDefault();sugSel=Math.min(sugSel+1,sugItems.length-1);}
   else if(e.key==='ArrowUp'){e.preventDefault();sugSel=Math.max(sugSel-1,0);}
   else if(e.key==='Enter'&&sugSel>=0){e.preventDefault();pickSug(sugSel);return;}
-  else if(e.key==='Escape'){hideSug();return;}
+  else if(e.key==='Escape'){e.stopPropagation();hideSug();return;}
   else return;
   oaddrList.querySelectorAll('li').forEach((li,i)=>li.classList.toggle('sel',i===sugSel));
 });
@@ -1084,7 +1128,7 @@ if(new URLSearchParams(location.search).get('sent')){
 <input id="owhen" type="hidden">
 <div class="note" style="margin-top:10px">Cakes need at least 6 hours to bake and finish. Rush orders inside 6 hours, message us and we check what is possible.</div>
 <div class="note" id="slotNote" style="display:none;margin-top:10px"></div>
-<div class="orow" style="margin-top:26px">
+<div class="orow actions" style="margin-top:26px">
 <button class="btn" id="ocancel">Back</button>
 <button class="btn active" id="osend" style="flex:2">Send order</button>
 </div>
