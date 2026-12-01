@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Counter to Cloud: a tablet till and Telegram bot sharing one Google Sheet. Staff tap orders at the counter, the sheet prices everything, stock drops, no server. ">
-<meta property="og:title" content="Counter to Cloud: a tablet till with a Telegram brain">
+<meta name="description" content="Counter to Cloud: a tablet POS and Telegram bot sharing one Google Sheet. Staff tap orders at the counter, the sheet prices everything, stock drops, no server. ">
+<meta property="og:title" content="Counter to Cloud: a tablet POS with a Telegram brain">
 <meta property="og:description" content="Staff tap sushi bakes and lattes on a tablet. The same sheet prices Telegram orders, reads supplier receipts, and warns before stock runs out. One Apps Script, no server.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://arnelcolar.is-a.dev/work/cafe-bot/">
 <meta property="og:image" content="https://arnelcolar.is-a.dev/assets/shots/counter-cloud.webp">
 <meta property="og:image:width" content="1440">
 <meta property="og:image:height" content="900">
-<meta property="og:image:alt" content="Counter to Cloud: tablet till showing baked sushi with photos, prices, and cart total">
+<meta property="og:image:alt" content="Counter to Cloud: tablet POS showing baked sushi with photos, prices, and cart total">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Counter to Cloud: a tablet till with a Telegram brain">
+<meta name="twitter:title" content="Counter to Cloud: a tablet POS with a Telegram brain">
 <meta name="twitter:description" content="Staff tap orders on a tablet. The same sheet prices Telegram orders, reads receipts, and tracks stock. One Apps Script, no server.">
 <meta name="twitter:image" content="https://arnelcolar.is-a.dev/assets/shots/counter-cloud.webp">
-<title>Counter to Cloud: a tablet till with a Telegram brain</title>
+<title>Counter to Cloud: a tablet POS with a Telegram brain</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;500;600&display=swap" rel="stylesheet">
@@ -84,19 +84,19 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 <main class="wrap">
   <section class="hero">
     <div>
-      <p class="label">Case study · Google Apps Script + installable web till</p>
-      <h1>The till is a tablet. The brain is a chat.</h1>
+      <p class="label">Case study · Google Apps Script + installable web POS</p>
+      <h1>The POS is a tablet. The brain is a chat.</h1>
       <p>Staff tap sushi bakes and lattes on a tablet at the counter — photos, prices, cart, paid in seconds. Behind the counter, Telegram takes typed orders, reads supplier receipts into expenses, and answers drink recipes from the same sheet. One menu, one stock count, two ways to sell. No subscription, no server, no app-store build.</p>
       <ul class="facts">
         <li>Apps Script</li>
-        <li>Installable till (PWA)</li>
+        <li>Installable POS (PWA)</li>
         <li>Telegram Bot API</li>
         <li>Google Sheets</li>
         <li>OpenRouter vision</li>
         <li>No server, no subscription</li>
       </ul>
 
-      <p class="watch-link"><a href="#till">See the till</a> · <a href="#watch">Watch the 37-second walkthrough</a></p>    </div>
+      <p class="watch-link"><a href="#pos">See the POS</a> · <a href="#watch">Watch the walkthrough</a></p>    </div>
     <div class="chat" aria-label="Example conversation with the bot">
       <div class="msg me">add kani xl, kani m to my sales</div>
       <div class="msg bot">✅ Logged 2 item(s):
@@ -123,18 +123,18 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
     </div>
   </section>
 
-  <section class="block" id="till">
-    <div class="head"><h2>The till</h2></div>
+  <section class="block" id="pos">
+    <div class="head"><h2>The POS</h2></div>
     <p class="lede">A tablet on the counter runs the shop's own branded page: categories across the top, photos on every tile, a cart bar pinned to the bottom. Staff tap, take cash, hand change. The sale lands in the same Sales Log the bot writes to, stock drops the same way.</p>
     <figure class="watch" style="margin-bottom:36px">
-      <div class="frame"><img src="../../assets/shots/counter-cloud.webp" alt="Tablet till showing baked sushi categories with photos, prices in pesos, and a cart total of two items" width="1440" height="900" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+      <div class="frame"><img src="../../assets/shots/counter-cloud.webp" alt="Tablet POS showing baked sushi categories with photos, prices in pesos, and a cart total of two items" width="1440" height="900" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
       <p class="watch-cap">The counter view: baked sushi by size, priced from the sheet, two taps from photo to cart.</p>
     </figure>
     <ul class="steps">
       <li><b>Photos, not SKUs</b>Every tile shows the dish, because counter staff sell with their eyes. New menu row, new tile — no redeploy.</li>
-      <li><b>Prices live in one place</b>The till never stores a price. It asks the Menu sheet per sale, so a price edit is one cell, not an app update.</li>
+      <li><b>Prices live in one place</b>The POS never stores a price. It asks the Menu sheet per sale, so a price edit is one cell, not an app update.</li>
       <li><b>Installs like an app</b>Homescreen icon, fullscreen, no browser chrome, works off the shop's own origin so the branding survives. No App Store, no review queue.</li>
-      <li><b>Same sale as Telegram</b>A till checkout and a typed order write identical rows. Stock, totals, and the daily count can't tell them apart.</li>
+      <li><b>Same sale as Telegram</b>A POS checkout and a typed order write identical rows. Stock, totals, and the daily count can't tell them apart.</li>
     </ul>
   </section>
 
@@ -158,7 +158,7 @@ pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;paddi
 
   <section class="block">
     <div class="head"><h2>How it works</h2></div>
-    <p class="lede">Everything runs in Google Apps Script, so there is no server to host or pay for. The till is a page served from the shop's own server; the chat is Telegram. Both call the same sheet.</p>
+    <p class="lede">Everything runs in Google Apps Script, so there is no server to host or pay for. The POS is a page served from the shop's own server; the chat is Telegram. Both call the same sheet.</p>
     <ol class="steps">
       <li><b>Poll or push</b>A time trigger polls Telegram for fifty seconds at a time, then hands back to the trigger. The offset is saved in Script Properties so nothing is logged twice. A webhook mode does the same job without the wait.</li>
       <li><b>Parse</b>A typed line splits into quantity, item, and size, then gets priced from the Menu sheet. Sentences that do not fit, like "add kani xl, kani m to my sales", go to the model, which may only answer with items already on the menu.</li>
@@ -254,7 +254,7 @@ if (!result.shop_relevant)
     <ul class="steps">
       <li><b>Polling has a wait</b>The time trigger holds the connection for fifty seconds, so a reply can lag a poll behind. Webhook mode removes the wait but needs a public endpoint.</li>
       <li><b>The model can still misread</b>It is constrained to the menu, not guaranteed correct. Receipt photos need a readable total line; a folded, dim receipt gets a correction request instead of a guess.</li>
-      <li><b>One café, two fronts</b>The till is for the counter rush; the chat is for typed orders, receipts, and questions. Both write the same rows — neither can drift from the other.</li>
+      <li><b>One café, two fronts</b>The POS is for the counter rush; the chat is for typed orders, receipts, and questions. Both write the same rows — neither can drift from the other.</li>
       <li><b>No reports</b>Numbers land in Sheets already, so anything longer than a daily total is done there rather than in the bot.</li>
     </ul>
   </section>
@@ -269,7 +269,7 @@ if (!result.shop_relevant)
   </section>
 </main>
 
-<footer><div class="wrap">Counter to Cloud runs a real café under a stand-in name. Figures in the chat and on the till are examples, and the shop's photos stay off this page. Script by Arnel Colar.</div></footer>
+<footer><div class="wrap">Counter to Cloud runs a real café under a stand-in name. Figures in the chat and on the POS are examples, and the shop's photos stay off this page. Script by Arnel Colar.</div></footer>
 
 </body>
 </html>
