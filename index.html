@@ -166,6 +166,7 @@ a{color:inherit;text-decoration:none}
 .offer .links a{color:var(--ink-soft);border-bottom:1px solid var(--rule-strong);padding-bottom:1px;position:relative}
 .offer .links a::after{content:"";position:absolute;inset:-10px -4px}
 .offer .links a:hover{color:var(--accent);border-color:var(--accent)}
+@media (min-width:60.0625rem){#start .offer{grid-template-columns:repeat(3,minmax(0,1fr))}#start .offer li{border-inline-start:1px solid var(--rule);padding-inline-start:var(--space-xl)}#start .offer li:first-child{border-inline-start:0;padding-inline-start:0}}#start .offer{border-top:0;margin-top:var(--space-md)}
 
 /* ---- how we work ---- */
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-cols);margin-top:var(--space-xl);list-style:none}
@@ -239,7 +240,7 @@ a{color:inherit;text-decoration:none}
     <a class="nav-name" href="#top" aria-label="Arnel Colar, back to top">Arnel Colar</a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#work">Work</a>
-      <a href="#skills">What I do</a>
+      <a href="#start">What I do</a>
       <a href="#about">About</a>
       <a class="nav-action" href="mailto:arnelcolar@gmail.com?subject=Working%20together&amp;body=What%20you%20need%20it%20to%20do%3A%0AStart%20date%3A%0AYour%20timezone%3A">Email me</a>
     </nav>
@@ -251,8 +252,8 @@ a{color:inherit;text-decoration:none}
   <section class="hero" aria-labelledby="hero-title">
     <div class="container hero-grid">
       <div>
-        <h1 id="hero-title">Answers from your documents. Refuses the rest.</h1>
-        <p class="lead">Support assistants, Telegram automation and finance sites, built end to end and handed over running.</p>
+        <h1 id="hero-title">I answer the phone your shop can't, and take the admin off your desk.</h1>
+        <p class="lead">For small businesses that lose calls and type sales into a spreadsheet: a receptionist that books the visit, a counter bot that keeps the stock straight, and the tools behind them, built end to end and handed over running.</p>
         <div class="actions">
           <a class="cta" href="mailto:arnelcolar@gmail.com?subject=Working%20together&amp;body=What%20you%20need%20it%20to%20do%3A%0AStart%20date%3A%0AYour%20timezone%3A">Email me</a>
           <a class="quiet" href="#work">See the work</a>
@@ -260,16 +261,41 @@ a{color:inherit;text-decoration:none}
         <p class="avail">Remote from UTC+8. Available full-time or on retainer.</p>
       </div>
       <figure class="hero-fig">
-        <a class="hero-shot" href="work/docs-chatbot/" tabindex="-1" aria-hidden="true"><img src="assets/shots/docs-chatbot.webp" alt="A chat page answering questions from a car service manual, with the page each answer came from" width="1440" height="900" fetchpriority="high"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a>
-        <figcaption class="hero-cap">Docs-only chatbot: answers price, spec and policy questions from your own PDF, names the page it used, and says so when the document does not cover it. <a href="work/docs-chatbot/">Read the case study</a></figcaption>
+        <a class="hero-shot" href="work/phone-agent/" tabindex="-1" aria-hidden="true"><img src="assets/shots/phone-agent.webp" alt="A call transcript from a heating company's line, ending with a booking reference and the visit written into the calendar" width="1440" height="900" fetchpriority="high"></a>
+        <figcaption class="hero-cap">Phone receptionist: answers the line at any hour, asks the checks that save a trip, spells the name back, and books the visit with a reference the caller can repeat. <a href="work/phone-agent/">Read the case study</a></figcaption>
       </figure>
     </div>
+  </section>
+
+  <section class="container sec" id="start" aria-labelledby="start-title">
+    <div class="sec-head">
+      <h2 id="start-title">Start here</h2>
+      <p>Three tools that are built, working, and shown with their real output. Say which one is your problem and I will tell you what it takes.</p>
+    </div>
+    <ul class="offer">
+      <li>
+        <h3>You keep losing jobs to a ringing phone</h3>
+        <p>A receptionist answers the line, asks the questions a good dispatcher asks, and puts the visit on the calendar with a reference the caller can repeat.</p>
+        <div class="links"><a href="mailto:arnelcolar@gmail.com?subject=Phone%20receptionist%20for%20my%20business&amp;body=What%20the%20line%20is%20for%3A%0AHow%20many%20calls%20a%20day%3A%0AWhat%20happens%20to%20a%20missed%20call%20now%3A%0AYour%20timezone%3A">Ask for a quote</a><a href="work/phone-agent/">Case study</a></div>
+      </li>
+      <li>
+        <h3>Your sales live in a spreadsheet somebody types into</h3>
+        <p>Staff tap orders on a tablet at the counter or type them into Telegram from the back room. Priced from your menu, stock deducted, one sheet, no double entry.</p>
+        <div class="links"><a href="mailto:arnelcolar@gmail.com?subject=Orders%20from%20the%20counter%20and%20Telegram&amp;body=What%20you%20sell%3A%0AWhere%20orders%20are%20written%20now%3A%0AHow%20many%20a%20day%3A%0AYour%20timezone%3A">Ask for a quote</a><a href="work/cafe-bot/">Case study</a></div>
+      </li>
+      <li>
+        <h3>Your staff answer the same questions all day</h3>
+        <p>An assistant answers only from your manual or policy PDF, names the page it used, and says so when the document does not cover something.</p>
+        <span class="price">From $5,900</span>
+        <div class="links"><a href="mailto:arnelcolar@gmail.com?subject=Assistant%20for%20our%20documents&amp;body=What%20the%20document%20is%3A%0AHow%20many%20pages%3A%0AWho%20asks%20it%20questions%3A%0AYour%20timezone%3A">Ask about it</a><a href="work/docs-chatbot/">Case study</a></div>
+      </li>
+    </ul>
   </section>
 
   <section class="container sec" id="work" aria-labelledby="work-title">
     <div class="sec-head">
       <h2 id="work-title">Selected work</h2>
-      <p>Fourteen below, and the chatbot above. Three are live client sites, built and handed over; the rest are tools and templates I built to test an idea.</p>
+      <p>Fifteen below. Three are live client sites, built and handed over; the rest are tools and templates I built to test an idea.</p>
     </div>
 
     <h3 class="grp">Automation and support tools</h3>
@@ -288,6 +314,14 @@ a{color:inherit;text-decoration:none}
           <h4><a href="work/phone-agent/">Phone receptionist</a></h4>
           <p>Answers a heating and air company's line at any hour, asks the checks that save a trip, spells the name back and books the visit into the calendar.</p>
           <div class="links"><a href="work/phone-agent/">Read the case study</a></div>
+        </div>
+      </article>
+      <article class="card">
+        <a class="shot" href="work/docs-chatbot/" tabindex="-1" aria-hidden="true"><img src="assets/shots/docs-chatbot.webp" alt="A chat page answering questions from a car service manual, with the page each answer came from" width="1440" height="900" loading="lazy"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></a>
+        <div class="body">
+          <h4><a href="work/docs-chatbot/">Documents assistant</a></h4>
+          <p>Answers price, spec and policy questions from your own PDF, names the page it used, and says so when the document does not cover it. Built for a 1,379-page service manual.</p>
+          <div class="links"><a href="work/docs-chatbot/">Read the case study</a></div>
         </div>
       </article>
       <article class="card">
@@ -400,35 +434,6 @@ a{color:inherit;text-decoration:none}
       <li><b>3 client sites</b><span>Live in production, handed over and running</span></li>
       <li><b>1,379 pages</b><span>Manual indexed, answers in about 3 seconds</span></li>
       <li><b>1 person</b><span>From the first call to the handover</span></li>
-    </ul>
-  </section>
-
-  <section class="container sec" id="skills" aria-labelledby="skills-title">
-    <div class="sec-head">
-      <h2 id="skills-title">What I take on</h2>
-      <p>Four things I can own end to end, from the first customer call to the handover.</p>
-    </div>
-    <ul class="offer">
-      <li>
-        <h3>Repeat questions answered from your own documents</h3>
-        <p>Answers only from your manual or policy PDF, names the page it used, and says so when the document does not cover something.</p>
-        <div class="links"><a href="work/docs-chatbot/">Docs-only chatbot</a></div>
-      </li>
-      <li>
-        <h3>A POS and a chat sharing one sheet</h3>
-        <p>Staff tap orders on a tablet at the counter, or type them into Telegram from the back room — priced, logged, and counted the same way.</p>
-        <div class="links"><a href="work/cafe-bot/">Counter to Cloud</a><a href="work/tap-to-post/">Tap to Post</a></div>
-      </li>
-      <li>
-        <h3>Calculators that answer before the call</h3>
-        <p>Debt cost, payoff dates, emergency fund targets and credit utilisation, in plain JavaScript.</p>
-        <div class="links"><a href="https://debtfix.com/calculators/cost-of-debt">DebtFix cost of debt</a><a href="https://wisestwallet.com/debt-payoff-calculator/">Debt payoff</a><a href="https://wisestwallet.com/emergency-fund-calculator/">Emergency fund</a></div>
-      </li>
-      <li>
-        <h3>A theme built for one site</h3>
-        <p>No marketplace theme carrying features you never use. Faster pages help an advertiser approve you.</p>
-        <div class="links"><a href="https://wisestwallet.com/">WisestWallet</a><a href="https://resourcehelpnetwork.com/">Resource Help Network</a></div>
-      </li>
     </ul>
   </section>
 
