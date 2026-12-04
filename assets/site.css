@@ -1,23 +1,16 @@
 :root{
-  --ink:#111;
-  --muted:#6b7078;
-  --line:#e2e6ec;
-  --soft:#f1f4f8;
-  --paper:oklch(97.2% 0.006 215);
-  --card:oklch(99.2% 0.003 215);
-  --dot:color-mix(in oklab, #16202f 17%, transparent);
+  --ink:#111318; --muted:#666C76; --line:#DCE2E9; --soft:#E6ECF2;
+  --paper:#F3F6F8; --card:#FFFFFF;
+  --accent:#17784A; --accent-tint:#E7F5ED; --accent-edge:#B4DFC6;
+  --dot:#E3E9EF;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  background-color:var(--paper);
+body{background-color:var(--paper);
   background-image:radial-gradient(circle at 1px 1px, var(--dot) 1px, transparent 1.4px);
-  background-size:24px 24px;
-  color:var(--ink);
-  font:400 16px/1.6 Geologica,system-ui,sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
+  background-size:26px 26px; color:var(--ink);
+  font:400 16px/1.6 Geologica,system-ui,sans-serif; -webkit-font-smoothing:antialiased}
 .wrap{width:min(1120px,100% - 48px);margin-inline:auto}
 .bar{display:flex;align-items:center;justify-content:space-between;height:64px;font-size:14px}
 .bar .back{color:var(--muted);padding:8px 0}
@@ -25,32 +18,27 @@ body{
 .name{font-weight:600;white-space:nowrap}
 .label{font-size:13px;color:var(--muted)}
 .cta{display:inline-block;background:var(--ink);color:#fff;padding:12px 22px;border-radius:99px;font-size:14px;font-weight:500;text-decoration:none}
-.cta:hover{background:#333}
+.cta:hover{background:var(--accent)}
 .cta:active{transform:scale(.97)}
-.endcard{border-top:1px solid currentColor;padding-top:28px}
+.endcard{border-top:1px solid var(--line);padding-top:28px}
 .endcard h2{font-size:clamp(24px,3vw,32px);font-weight:500;letter-spacing:-.03em;margin:0 0 10px}
-.endcard p{color:var(--muted,#6b6b6b);max-width:56ch;margin:0 0 18px}
+.endcard p{color:var(--muted);max-width:56ch;margin:0 0 18px}
 .endcard .more{margin-left:22px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
-a:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
-/* The walkthrough film sits under the hero: it proves the claim faster than the paragraphs do. */
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .watch{margin:0 0 44px}
 .watch .frame{position:relative;aspect-ratio:16/9;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--soft)}
 .watch iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
 .watch-cap{max-width:62ch;margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}
 .watch-link{margin-top:14px;font-size:14px}
-.watch-link a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.watch-link a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .watch-link a::before{content:"";display:inline-block;width:0;height:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-right:8px;vertical-align:1px}
-/* Small links stay visually the same but get a thumb-sized target (44px tall) via an invisible overlay */
 .bar>a,.bar .back,.endcard .more,.plain,.link,footer a{position:relative}
 .bar>a::after,.bar .back::after,.endcard .more::after,.plain::after,.link::after,footer a::after{content:"";position:absolute;inset:-12px 0}
 footer a::after{inset:-14px 0}
 footer{border-top:1px solid var(--line);padding:28px 0 40px;font-size:13px;color:var(--muted)}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:600px){
-  /* Stacked under the pill on a phone, so it gets real height and a gap instead of an overlay */
   .endcard .more{display:inline-block;margin-left:0;padding-block:12px}
   .endcard .more::after{content:none}
 }
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-}
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }

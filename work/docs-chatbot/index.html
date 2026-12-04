@@ -34,10 +34,10 @@ h1{font-size:clamp(31px,3.9vw,46px);line-height:1.07;font-weight:500;letter-spac
 
 .chat{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.5}
 .msg{max-width:88%;padding:9px 13px;border-radius:14px;white-space:pre-line}
-.me{align-self:flex-end;background:#e9e9e9;border-bottom-right-radius:4px}
+.me{align-self:flex-end;background:var(--soft);border-bottom-right-radius:4px}
 .bot{align-self:flex-start;background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
 .page{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--muted)}
-.page span{width:30px;height:38px;border-radius:3px;background:repeating-linear-gradient(#fff 0 5px,#e4e4e4 5px 6px);border:1px solid #cfcfcf}
+.page span{width:30px;height:38px;border-radius:3px;background:repeating-linear-gradient(#fff 0 5px,#E3E9EF 5px 6px);border:1px solid var(--line)}
 
 figure.ui{padding-bottom:40px}
 figure.ui .frame{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft)}
@@ -307,7 +307,7 @@ images = extract_images(pages) if (intent_has_visual or context_has_phrase) and 
     <div>
       <h2>Want one for your site?</h2>
       <p>Send me the manual or handbook your team answers questions from, and a few of the questions that come up most.</p>
-      <p style="color:var(--muted,#6b6b6b)">Fixed scope, fixed price, quoted before I start. You own the code, and I reply within one working day.</p>
+      <p style="color:var(--muted)">Fixed scope, fixed price, quoted before I start. You own the code, and I reply within one working day.</p>
     </div>
     <a class="cta" href="mailto:arnelcolar@gmail.com?subject=Support%20assistant%20for%20my%20site&body=Manual%3A%0ACommon%20questions%3A">Email me</a>
   </section>
