@@ -169,6 +169,11 @@ p{margin:0 0 1em}
 @media (max-width:860px){.rest-grid{grid-template-columns:1fr 1fr}
   .rest-grid a:last-child{grid-column:1/-1}}
 @media (max-width:560px){.rest-grid{grid-template-columns:1fr}}
+.peek{position:fixed;top:0;left:0;z-index:100;width:min(340px,44vw);pointer-events:none;
+  opacity:0;transition:opacity 160ms;border:1px solid var(--rule);background:var(--night-2)}
+.peek img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+.peek.on{opacity:1}
+@media (hover:none){.peek{display:none}}
 
 .sec{padding:clamp(40px,5vw,72px) var(--pad);border-top:1px solid var(--rule);
   position:relative;z-index:20;background:var(--night)}
@@ -392,15 +397,15 @@ p{margin:0 0 1em}
       <p class="dek">Tools, templates and studies. Template brands are fictional.</p>
     </div>
     <div class="rest-grid">
-      <a href="work/clip-desk/"><span class="t">Automatic clip desk</span><span class="c">Own tool · with a film</span></a>
-      <a href="work/tap-to-post/"><span class="t">Tap to Post</span><span class="c">Own tool</span></a>
-      <a href="work/offer-pipeline/"><span class="t">Offer publishing pipeline</span><span class="c">Own tool · with a film</span></a>
-      <a href="work/nook/"><span class="t">NOOK</span><span class="c">Study · furniture shopping app</span></a>
-      <a href="work/halcyon.html"><span class="t">Halcyon H16</span><span class="c">Template · fictional brand</span></a>
-      <a href="work/wardline.html"><span class="t">Wardline</span><span class="c">Template · fictional brand</span></a>
-      <a href="work/lantern/"><span class="t">Lantern</span><span class="c">Template · fictional brand</span></a>
-      <a href="https://arnelcolar.is-a.dev/pawgoods/"><span class="t">Pawgoods</span><span class="c">Own project · storefront</span></a>
-      <a href="https://arnelcolar.is-a.dev/finance-site/"><span class="t">Finance Site</span><span class="c">Own project · finance hub</span></a>
+      <a href="work/clip-desk/" data-peek="assets/shots/clip-desk.webp"><span class="t">Automatic clip desk</span><span class="c">Own tool · with a film</span></a>
+      <a href="work/tap-to-post/" data-peek="assets/shots/tap-to-post.webp"><span class="t">Tap to Post</span><span class="c">Own tool</span></a>
+      <a href="work/offer-pipeline/" data-peek="assets/shots/offer-pipeline.webp"><span class="t">Offer publishing pipeline</span><span class="c">Own tool · with a film</span></a>
+      <a href="work/nook/" data-peek="assets/shots/nook.webp"><span class="t">NOOK</span><span class="c">Study · furniture shopping app</span></a>
+      <a href="work/halcyon.html" data-peek="assets/shots/halcyon.webp"><span class="t">Halcyon H16</span><span class="c">Template · fictional brand</span></a>
+      <a href="work/wardline.html" data-peek="assets/shots/wardline.webp"><span class="t">Wardline</span><span class="c">Template · fictional brand</span></a>
+      <a href="work/lantern/" data-peek="assets/shots/lantern.webp"><span class="t">Lantern</span><span class="c">Template · fictional brand</span></a>
+      <a href="https://arnelcolar.is-a.dev/pawgoods/" data-peek="assets/shots/pawgoods.webp"><span class="t">Pawgoods</span><span class="c">Own project · storefront</span></a>
+      <a href="https://arnelcolar.is-a.dev/finance-site/" data-peek="assets/shots/finance.webp"><span class="t">Finance Site</span><span class="c">Own project · finance hub</span></a>
     </div>
   </section>
 
@@ -537,6 +542,32 @@ p{margin:0 0 1em}
     sync();
   });
   sync();
+})();
+</script>
+
+<div class="peek" aria-hidden="true"><img alt=""></div>
+
+<script>
+(function () {
+  var peek = document.querySelector('.peek'), img = peek.querySelector('img');
+  function place(e) {
+    var w = peek.offsetWidth, h = peek.offsetHeight;
+    peek.style.transform = 'translate(' +
+      Math.min(e.clientX + 24, innerWidth - w - 16) + 'px,' +
+      Math.min(Math.max(e.clientY - h / 2, 16), innerHeight - h - 16) + 'px)';
+  }
+  document.querySelectorAll('.rest-grid a[data-peek]').forEach(function (a) {
+    a.addEventListener('mouseenter', function (e) {
+      var src = a.getAttribute('data-peek');
+      place(e);
+      if (img.getAttribute('src') === src) { peek.classList.add('on'); return; }
+      peek.classList.remove('on');
+      img.onload = function () { peek.classList.add('on'); };
+      img.src = src;
+    });
+    a.addEventListener('mousemove', place);
+    a.addEventListener('mouseleave', function () { peek.classList.remove('on'); });
+  });
 })();
 </script>
 
