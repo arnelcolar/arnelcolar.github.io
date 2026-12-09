@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="bone">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five themes for the clinic | Australian Dentists Clinic</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="The same page in five themes, for the Australian Dentists Clinic on Bourke Street, Melbourne.">
+<style>
+@font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/instrument-serif.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/instrument-serif-italic.woff2") format("woff2");font-style:italic;font-weight:400;font-display:swap}
+
+/* ── theme tokens ────────────────────────────────────── */
+:root{
+  --sans:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+  --gut:clamp(20px,4vw,64px);
+  --tb:52px;
+}
+[data-theme="bone"]{
+  --paper:#f7f2e9;--wash:#efe8db;--ink:#171310;--body:#4a423a;--muted:#6b6259;
+  --rule:#d6cab7;--rulew:1px;--barbg:rgba(247,242,233,.94);
+  --accent:#9e1b2e;--accent-ink:#fff;--link:#9e1b2e;
+  --panel:#1d1815;--panel-ink:#f8f3ea;--panel-body:#cbbfae;--panel-rule:rgba(255,255,255,.22);
+  --r:2px;--btn-r:2px;--field-r:2px;--pill-r:999px;--field-border:#ddd2c0;
+  --disp:"Instrument Serif",Georgia,serif;--disp-w:400;--disp-ls:-.015em;--disp-lh:.92;
+  --hero:clamp(50px,10vw,146px);
+  --img:grayscale(.72) sepia(.1) contrast(1.03);
+}
+[data-theme="swiss"]{
+  --paper:#ffffff;--wash:#f1f4f7;--ink:#0b1b2b;--body:#3c4a57;--muted:#5b6a77;
+  --rule:#cfd8e0;--rulew:1px;--barbg:rgba(255,255,255,.94);
+  --accent:#0b5cab;--accent-ink:#fff;--link:#0b5cab;
+  --panel:#0b1b2b;--panel-ink:#fff;--panel-body:#c3d0da;--panel-rule:rgba(255,255,255,.2);
+  --r:0;--btn-r:0;--field-r:0;--pill-r:0;--field-border:#cfd8e0;
+  --disp:"Instrument Sans",system-ui,sans-serif;--disp-w:500;--disp-ls:-.035em;--disp-lh:.9;
+  --hero:clamp(46px,9.6vw,140px);
+  --img:grayscale(1) contrast(1.05);
+}
+[data-theme="night"]{
+  --paper:#0b1015;--wash:#121a21;--ink:#f1f5f8;--body:#c2ccd5;--muted:#98a6b2;
+  --rule:rgba(255,255,255,.15);--rulew:1px;--barbg:rgba(11,16,21,.9);
+  --accent:#c8102e;--accent-ink:#fff;--link:#eba7b2;
+  --panel:#151f28;--panel-ink:#f4f8fa;--panel-body:#b3c0cb;--panel-rule:rgba(255,255,255,.18);
+  --r:10px;--btn-r:8px;--field-r:8px;--pill-r:999px;--field-border:rgba(255,255,255,.18);
+  --disp:"Instrument Serif",Georgia,serif;--disp-w:400;--disp-ls:-.015em;--disp-lh:.94;
+  --hero:clamp(48px,9.4vw,138px);
+  --img:grayscale(.55) contrast(1.12) brightness(.92);
+}
+[data-theme="print"]{
+  --paper:#fffdf6;--wash:#faf5e8;--ink:#101010;--body:#333;--muted:#525252;
+  --rule:#101010;--rulew:2px;--barbg:rgba(255,253,246,.96);
+  --accent:#c8102e;--accent-ink:#fff;--link:#c8102e;
+  --panel:#f3ecda;--panel-ink:#101010;--panel-body:#4a4a4a;--panel-rule:#101010;
+  --r:0;--btn-r:0;--field-r:0;--pill-r:0;--field-border:#c9bfa8;
+  --disp:"Instrument Sans",system-ui,sans-serif;--disp-w:600;--disp-ls:-.04em;--disp-lh:.87;
+  --hero:clamp(52px,10.6vw,158px);
+  --img:grayscale(1) contrast(1.08);
+}
+[data-theme="bento"]{
+  --paper:#eef4f9;--wash:#e3edf6;--ink:#0b2c45;--body:#3f5162;--muted:#56687a;
+  --rule:rgba(11,44,69,.14);--rulew:1px;--barbg:rgba(238,244,249,.94);
+  --accent:#c8102e;--accent-ink:#fff;--link:#14639e;
+  --panel:#ffffff;--panel-ink:#0b2c45;--panel-body:#46586a;--panel-rule:rgba(11,44,69,.14);
+  --r:22px;--btn-r:999px;--field-r:14px;--pill-r:999px;--field-border:rgba(11,44,69,.16);
+  --disp:"Instrument Sans",system-ui,sans-serif;--disp-w:500;--disp-ls:-.03em;--disp-lh:.94;
+  --hero:clamp(44px,8.4vw,118px);
+  --img:grayscale(.3) saturate(1.05);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gut)}
+:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+
+/* ── theme switcher ──────────────────────────────────── */
+.themebar{position:sticky;top:0;z-index:40;background:#0e1216;color:#e9eef3}
+.tb-in{display:flex;align-items:center;gap:14px;height:var(--tb)}
+.tb-label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#93a0ab;
+  flex:none}
+.tb-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.tb-chips::-webkit-scrollbar{display:none}
+.tb-chips button{font:inherit;font-size:13px;line-height:1;color:#e9eef3;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.45);border-radius:999px;
+  padding:8px 14px;min-height:34px;cursor:pointer;white-space:nowrap}
+.tb-chips button:hover{border-color:#fff}
+.tb-chips button[aria-pressed="true"]{background:#fff;color:#0e1216;border-color:#fff}
+
+/* ── top bar ─────────────────────────────────────────── */
+.bar{position:sticky;top:var(--tb);z-index:20;background:var(--barbg);
+  backdrop-filter:blur(10px);border-bottom:var(--rulew) solid var(--rule)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.mark{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;
+  margin:-12px 0;padding:12px 0}
+.mark i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;flex:none}
+.bar nav{display:flex;gap:clamp(14px,2vw,30px);font-size:13.5px;color:var(--body)}
+.bar nav a:hover{color:var(--ink)}
+.bar .call{display:none}
+.bar .call{display:inline-flex;align-items:center;min-height:44px;gap:8px;font-size:13.5px;
+  font-weight:500;border-bottom:var(--rulew) solid var(--rule)}
+
+/* ── hero ────────────────────────────────────────────── */
+.hero{padding:clamp(34px,5.4vw,76px) 0 clamp(26px,4vw,48px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(16px,3vw,40px);align-items:start}
+.where{margin:0;padding-top:clamp(6px,1.4vw,18px);font-size:13px;line-height:1.75;
+  color:var(--muted);text-align:right}
+.where a{color:var(--ink);font-weight:500;border-bottom:1px solid var(--rule);
+  padding-bottom:1px}
+h1{font-family:var(--disp);font-size:var(--hero);font-weight:var(--disp-w);
+  line-height:var(--disp-lh);letter-spacing:var(--disp-ls)}
+h1 .row{display:block}
+.pillwin{display:inline-block;vertical-align:baseline;position:relative;top:.06em;
+  height:.66em;width:2.05em;border-radius:var(--pill-r);overflow:hidden;background:var(--wash);
+  margin:0 .06em 0 .1em;transition:width .85s cubic-bezier(.2,.7,.2,1)}
+.pillwin img{width:100%;height:100%;object-fit:cover;filter:var(--img)}
+.lede{margin:clamp(20px,2.4vw,32px) 0 0;font-size:clamp(15px,1.3vw,18.5px);
+  line-height:1.55;color:var(--body);max-width:52ch}
+.acts{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:clamp(22px,2.8vw,34px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);
+  color:var(--accent-ink);border-radius:var(--btn-r);padding:15px 26px;font-size:14.5px;
+  font-weight:500;min-height:52px}
+.btn:hover{filter:brightness(.9)}
+.link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;
+  border-bottom:var(--rulew) solid var(--rule)}
+.facts{list-style:none;margin:clamp(28px,3.6vw,46px) 0 0;padding:clamp(16px,2vw,22px) 0 0;
+  border-top:var(--rulew) solid var(--rule);display:flex;gap:clamp(18px,4vw,54px);
+  flex-wrap:wrap;font-size:13.5px;color:var(--muted)}
+.facts b{display:block;color:var(--ink);font-weight:500;font-size:14.5px;margin-bottom:2px}
+
+/* ── services ────────────────────────────────────────── */
+.rail-sec{background:var(--wash);padding:clamp(42px,5.6vw,80px) 0}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;margin-bottom:clamp(20px,3vw,32px)}
+.sechead h2{font-family:var(--disp);font-weight:var(--disp-w);
+  font-size:clamp(28px,3.6vw,50px);line-height:1.02;letter-spacing:var(--disp-ls)}
+.sechead p{margin:0;font-size:13.5px;line-height:1.55;color:var(--muted);max-width:34ch}
+.triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(8px,1.2vw,14px);margin-bottom:clamp(24px,3.4vw,42px)}
+.triptych figure{margin:0;aspect-ratio:4/5;border-radius:calc(var(--r) * .7);overflow:hidden;
+  background:var(--paper)}
+.triptych img{width:100%;height:100%;object-fit:cover;filter:var(--img)}
+.tlist{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px)}
+.tlist article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.2vw,16px);
+  padding:18px 0;border-top:var(--rulew) solid var(--rule)}
+.tlist .n{font-size:12px;line-height:1.6;color:var(--link);font-variant-numeric:tabular-nums}
+.tlist h3{font-size:clamp(17px,1.7vw,20px);font-weight:500;letter-spacing:-.01em}
+.tlist p{margin:5px 0 0;font-size:13.5px;line-height:1.55;color:var(--body);max-width:36ch}
+
+/* ── cost panel ──────────────────────────────────────── */
+.cost{padding:clamp(42px,5.6vw,80px) 0}
+.panel{background:var(--panel);color:var(--panel-ink);border:1px solid var(--panel-rule);
+  border-radius:calc(var(--r) * 1.5);padding:clamp(24px,4vw,52px);display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px)}
+.panel>div:first-child{display:flex;flex-direction:column}
+.panel h2{font-family:var(--disp);font-weight:var(--disp-w);
+  font-size:clamp(28px,3.2vw,44px);line-height:1.04;letter-spacing:var(--disp-ls)}
+.panel .note{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:var(--panel-body);
+  max-width:32ch}
+.panel .foot{margin:auto 0 0;padding-top:20px;font-size:13.5px;line-height:1.6;
+  color:var(--panel-body);max-width:32ch}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(18px,3vw,40px);align-content:start}
+.plist div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  padding:15px 0;border-bottom:1px solid var(--panel-rule);font-size:14px}
+.plist span:first-child{color:var(--panel-body)}
+.plist b{font-family:var(--disp);font-size:22px;font-weight:var(--disp-w)}
+.plist .all{grid-column:1/-1;border-bottom:0;padding-top:18px;font-size:13.5px;
+  color:var(--panel-body)}
+
+/* ── voice ───────────────────────────────────────────── */
+.voice{padding:clamp(38px,5vw,70px) 0 clamp(42px,5.6vw,80px)}
+.voice-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);
+  align-items:start}
+.score{display:flex;flex-direction:column;gap:6px}
+.score b{font-family:var(--disp);font-weight:var(--disp-w);font-size:clamp(44px,5.4vw,72px);
+  line-height:1}
+.score span{font-size:13px;color:var(--muted);line-height:1.45}
+blockquote{margin:0;font-family:var(--disp);font-weight:var(--disp-w);
+  font-size:clamp(21px,2.6vw,33px);line-height:1.28;letter-spacing:var(--disp-ls);max-width:24ch}
+blockquote+p{margin:14px 0 0;font-size:13.5px;color:var(--muted)}
+.quotes{display:grid;gap:24px}
+
+/* ── faq ─────────────────────────────────────────────── */
+.faq{background:var(--wash);padding:clamp(42px,5.6vw,80px) 0}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px);
+  align-items:start}
+.faq-grid details{border-bottom:var(--rulew) solid var(--rule)}
+.faq-grid details:first-of-type{border-top:var(--rulew) solid var(--rule)}
+.faq-grid summary{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:17px 0;cursor:pointer;font-size:15.5px;font-weight:500;list-style:none}
+.faq-grid summary::-webkit-details-marker{display:none}
+.faq-grid summary::after{content:"+";font-size:20px;font-weight:400;color:var(--link);
+  line-height:1;transition:transform .3s}
+.faq-grid details[open] summary::after{transform:rotate(45deg)}
+.faq-grid p{margin:0 0 18px;font-size:13.5px;line-height:1.6;color:var(--body);max-width:44ch}
+
+/* ── book ────────────────────────────────────────────── */
+.book{padding:clamp(42px,5.6vw,80px) 0 clamp(36px,4.6vw,64px)}
+.book-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:clamp(26px,4vw,64px);align-items:start}
+.book h2{font-family:var(--disp);font-weight:var(--disp-w);
+  font-size:clamp(28px,3.4vw,46px);line-height:1.04;letter-spacing:var(--disp-ls)}
+.book .tel{display:inline-block;margin-top:14px;font-family:var(--disp);font-size:26px;
+  border-bottom:var(--rulew) solid var(--rule)}
+.book dl{margin:clamp(20px,2.8vw,30px) 0 0;border-top:var(--rulew) solid var(--rule)}
+.book dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;
+  border-bottom:var(--rulew) solid var(--rule);font-size:13.5px;color:var(--muted)}
+.book dd{margin:0;color:var(--ink)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12.5px;color:var(--muted)}
+.field input,.field select{font:inherit;font-size:14.5px;color:var(--ink);
+  background:var(--wash);border:1px solid var(--field-border);border-radius:var(--field-r);
+  padding:13px 14px;min-height:50px}
+.field input:focus,.field select:focus{background:var(--paper);border-color:var(--link)}
+form .btn{grid-column:1/-1;justify-self:start;border:0;cursor:pointer;font:inherit;
+  font-size:14.5px;font-weight:500}
+form .note{grid-column:1/-1;margin:0;font-size:12.5px;line-height:1.55;color:var(--muted)}
+
+/* ── footer ──────────────────────────────────────────── */
+footer{border-top:var(--rulew) solid var(--rule);padding:26px 0 30px}
+.f-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-size:13px;color:var(--muted)}
+.f-in a{border-bottom:var(--rulew) solid var(--rule)}
+
+/* ── mobile action bar ───────────────────────────────── */
+.dock{display:none}
+
+@media (max-width:960px){
+  :root{--tb:48px}
+  .panel{grid-template-columns:1fr}
+  .voice-in{grid-template-columns:1fr;gap:20px}
+  .faq-grid{grid-template-columns:1fr}
+  .tlist{grid-template-columns:1fr}
+  .book-in{grid-template-columns:1fr}
+  .bar nav{display:none}
+  .where{display:none}
+  .tb-label{display:none}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px;
+    padding:10px;background:var(--paper);border-radius:var(--btn-r);
+    box-shadow:0 6px 24px rgba(11,20,28,.22);border:1px solid var(--rule)}
+  .dock .btn{flex:1;justify-content:center}
+  .dock .ghost{flex:1;display:inline-flex;align-items:center;justify-content:center;
+    min-height:52px;border-radius:var(--btn-r);border:1px solid var(--rule);font-size:14.5px;
+    font-weight:500}
+  body{padding-bottom:86px}
+}
+@media (max-width:620px){
+  .tb-chips{flex-wrap:wrap;overflow:visible}
+  form{grid-template-columns:1fr}
+  form .note,.field.full{grid-column:auto}
+  .facts{gap:18px 26px}
+  .plist{grid-template-columns:1fr}
+  .plist .all{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .js .pillwin{width:2.05em}
+}
+</style>
+</head>
+<body>
+
+<div class="themebar">
+  <div class="wrap tb-in">
+    <span class="tb-label" id="tblabel">Theme</span>
+    <div class="tb-chips" role="group" aria-labelledby="tblabel">
+      <button type="button" data-set="bone" aria-pressed="true">Bone</button>
+      <button type="button" data-set="swiss" aria-pressed="false">Swiss</button>
+      <button type="button" data-set="night" aria-pressed="false">Night</button>
+      <button type="button" data-set="print" aria-pressed="false">Print</button>
+      <button type="button" data-set="bento" aria-pressed="false">Bento</button>
+    </div>
+  </div>
+</div>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="#top"><i aria-hidden="true"></i> Australian Dentists Clinic</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#cost">Prices</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="call" href="tel:+61390880257">(03) 9088 0257</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1><span class="row">Calm</span><span class="row"><span class="pillwin"><img
+          src="img/aligners.webp" alt="" width="1200" height="800"></span>dentistry</span></h1>
+        <p class="where">Level 3, 620 Bourke Street<br>Melbourne VIC 3000<br>
+          <a href="tel:+61390880257">(03) 9088 0257</a></p>
+      </div>
+      <p class="lede">General, cosmetic and emergency dentistry, open every day of the week,
+        with the common prices printed rather than quoted at the chair, and health fund rebates
+        claimed at the desk.</p>
+      <div class="acts">
+        <a class="btn" href="#book">Book a visit <span aria-hidden="true">&#8599;</span></a>
+        <a class="link" href="#cost">See what a visit costs</a>
+      </div>
+      <ul class="facts">
+        <li><b>Open</b>Seven days, 9am to 6pm</li>
+        <li><b>Health funds</b>HICAPS at the desk</li>
+        <li><b>First visit</b>$60, check up</li>
+        <li><b>Rating</b>4.9 from 2,120 reviews</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rail-sec" id="services">
+    <div class="wrap">
+      <div class="sechead">
+        <h2>What the clinic does</h2>
+        <p>Six groups of treatment, everything from a check up to a replacement tooth.</p>
+      </div>
+      <div class="triptych">
+        <figure><img src="img/aligners.webp" alt="A clear aligner being fitted" width="1200" height="800"></figure>
+        <figure><img src="img/reception.webp" alt="The treatment room at Bourke Street" width="1600" height="1070"></figure>
+        <figure><img src="img/consult.webp" alt="A dentist reading a panoramic x-ray" width="1200" height="800"></figure>
+      </div>
+      <div class="tlist">
+        <article><span class="n">01</span><div>
+          <h3>Check ups and cleans</h3>
+          <p>Exam, x-rays when they are needed, a scale and clean, and a plan you leave with.</p>
+        </div></article>
+        <article><span class="n">02</span><div>
+          <h3>Fillings and root canal</h3>
+          <p>Tooth-coloured fillings, and root canal work that clears an infection and keeps the
+            tooth.</p>
+        </div></article>
+        <article><span class="n">03</span><div>
+          <h3>Crowns and veneers</h3>
+          <p>A cap over a cracked tooth, and a facing over a chipped or stained one.</p>
+        </div></article>
+        <article><span class="n">04</span><div>
+          <h3>Implants</h3>
+          <p>A replacement tooth set into the jaw, planned from the scan before it is made.</p>
+        </div></article>
+        <article><span class="n">05</span><div>
+          <h3>Wisdom teeth</h3>
+          <p>Back teeth removed when there is no room for them, assessed and imaged first.</p>
+        </div></article>
+        <article><span class="n">06</span><div>
+          <h3>Aligners and whitening</h3>
+          <p>Clear aligners instead of braces, and whitening done as one course, at home.</p>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cost" id="cost">
+    <div class="wrap">
+      <div class="panel">
+        <div>
+          <h2>What a visit costs</h2>
+          <p class="note">Published prices, not quotes. Health fund rebates come off at the desk,
+            through HICAPS.</p>
+          <p class="foot">Longer treatment can be split over a payment plan. Ask at the check up,
+            before anything is booked.</p>
+        </div>
+        <div class="plist">
+          <div><span>Check up</span><b>$60</b></div>
+          <div><span>Check up and clean</span><b>$99</b></div>
+          <div><span>Whitening</span><b>$449</b></div>
+          <div><span>Clear aligners, from</span><b>$4,999</b></div>
+          <div class="all">Anything outside this list is quoted at the check up, before it starts.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="voice" id="reviews">
+    <div class="wrap voice-in">
+      <div class="score">
+        <b>4.9</b>
+        <span>2,120 Google reviews<br>December 2026</span>
+      </div>
+      <div class="quotes">
+        <blockquote>&ldquo;Staff are very polite and caring. Detailed explanations of my options
+          without any hard sell.&rdquo;</blockquote>
+        <p>Melanie M, Google review</p>
+        <blockquote style="font-size:clamp(18px,2vw,24px)">&ldquo;For someone that is scared of
+          the dentist I felt very comfortable.&rdquo;</blockquote>
+        <p>Jenna V, Google review</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="sechead">
+        <h2>Questions people ask</h2>
+        <p>Eight of them, answered plainly.</p>
+      </div>
+      <div class="faq-grid">
+        <div>
+          <details open>
+            <summary>Where is the clinic?</summary>
+            <p>Level 3, 620 Bourke Street, Melbourne VIC 3000. It is the same building as the
+              Bourke Street entrance, one level up.</p>
+          </details>
+          <details>
+            <summary>What services do you offer?</summary>
+            <p>General, cosmetic and emergency dentistry: check ups, cleans, fillings, crowns,
+              veneers, implants, wisdom teeth, root canal work, whitening and clear aligners.</p>
+          </details>
+          <details>
+            <summary>What payment options are there?</summary>
+            <p>Card and cash at the desk, with the fund rebate claimed through HICAPS before you
+              leave. Longer treatment can be split over a payment plan, ask when you book.</p>
+          </details>
+          <details>
+            <summary>Can I be seen for an emergency?</summary>
+            <p>The clinic opens seven days, 9am to 6pm, and keeps slots back for pain each day.
+              Call rather than use the form if you are in pain now.</p>
+          </details>
+        </div>
+        <div>
+          <details>
+            <summary>How often should I visit?</summary>
+            <p>Every six months for most people. With gum problems, a history of decay or smoking,
+              the dentist will suggest a shorter gap.</p>
+          </details>
+          <details>
+            <summary>How much is a check up?</summary>
+            <p>$60. A check up with a scale and clean is $99.</p>
+          </details>
+          <details>
+            <summary>What if I am nervous?</summary>
+            <p>Say so when you book, so the appointment is set aside for it. Treatment can be
+              paced and stopped when you need it stopped, and you can bring someone with you.</p>
+          </details>
+          <details>
+            <summary>Do you bulk bill?</summary>
+            <p>Not for most adults. The clinic bulk bills Department of Veterans' Affairs patients,
+              and children aged 2 to 17 in eligible families are seen at no cost. Everyone else
+              pays, with the fund rebate claimed at the desk.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap book-in">
+      <div>
+        <h2>Book a visit</h2>
+        <a class="tel" href="tel:+61390880257">(03) 9088 0257</a>
+        <dl>
+          <div><dt>Open</dt><dd>Seven days, 9am to 6pm</dd></div>
+          <div><dt>Address</dt><dd>Level 3, 620 Bourke Street</dd></div>
+          <div><dt>Health funds</dt><dd>HICAPS at the desk</dd></div>
+        </dl>
+      </div>
+      <form>
+        <div class="field"><label for="p-name">Name</label>
+          <input id="p-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="p-phone">Phone</label>
+          <input id="p-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field full"><label for="p-email">Email</label>
+          <input id="p-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="p-day">Preferred day</label>
+          <input id="p-day" name="day" type="date"></div>
+        <div class="field"><label for="p-need">What you need</label>
+          <select id="p-need" name="need">
+            <option>Check up, $60</option>
+            <option>Check up and clean, $99</option>
+            <option>Whitening, $449</option>
+            <option>Clear aligners</option>
+            <option>In pain today</option>
+            <option>Something else</option>
+          </select></div>
+        <button class="btn" type="submit">Request this time</button>
+        <p class="note" id="pnote" role="status">A theme study, so the form does not send
+          anywhere. On the real site it would land in the clinic's booking inbox.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <span>Level 3, 620 Bourke Street, Melbourne VIC 3000</span>
+    <span><a href="tel:+61390880257">(03) 9088 0257</a></span>
+    <span>Theme study, not the clinic's live site</span>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="ghost" href="tel:+61390880257">Call</a>
+  <a class="btn" href="#book">Book a visit</a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement, bar=document.querySelector('.themebar');
+  var buttons=[].slice.call(document.querySelectorAll('.tb-chips button'));
+  var names={bone:'Bone',swiss:'Swiss',night:'Night',print:'Print',bento:'Bento'};
+
+  function apply(name,push){
+    if(!names[name]) name='bone';
+    root.setAttribute('data-theme',name);
+    buttons.forEach(function(b){
+      b.setAttribute('aria-pressed', String(b.dataset.set===name));
+    });
+    try{ localStorage.setItem('clinic-theme',name); }catch(e){}
+    if(push && history.replaceState){
+      var u=new URL(location.href); u.searchParams.set('t',name);
+      history.replaceState(null,'',u);
+    }
+  }
+
+  var fromUrl=new URL(location.href).searchParams.get('t');
+  var saved=null; try{ saved=localStorage.getItem('clinic-theme'); }catch(e){}
+  apply(fromUrl||saved||'bone',false);
+
+  buttons.forEach(function(b){
+    b.addEventListener('click',function(){ apply(b.dataset.set,true); });
+  });
+
+  root.classList.add('js');
+  requestAnimationFrame(function(){ root.classList.add('ready'); });
+
+  var form=document.querySelector('form');
+  if(form) form.addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('pnote').textContent=
+      'Nothing was sent. This is a theme study; on the real site this would go to the clinic.';
+  });
+})();
+</script>
+</body>
+</html>
