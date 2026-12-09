@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calm dentistry on Bourke Street | Australian Dentists Clinic</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A third layout concept for the Australian Dentists Clinic on Bourke Street, Melbourne. Open seven days, 9am to 6pm.">
+<style>
+@font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/instrument-serif.woff2") format("woff2");font-weight:400;font-display:swap}
+
+:root{
+  --white:#ffffff;
+  --wash:#eff4f8;
+  --line:rgba(11,44,69,.14);
+  --ink:#0b2c45;
+  --grey:#4d5b68;
+  --blue:#268dce;
+  --blue-deep:#14639e;
+  --red:#c8102e;
+  --sans:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --gut:clamp(20px,4vw,64px);
+  --r:18px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--white);color:var(--ink);font-family:var(--sans);
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{margin:0;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--gut)}
+:focus-visible{outline:2px solid var(--blue-deep);outline-offset:3px;border-radius:4px}
+
+/* ── top bar ─────────────────────────────────────────── */
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:66px}
+.mark{display:flex;align-items:center;gap:9px;font-size:14px;font-weight:500;
+  margin:-12px 0;padding:12px 0}
+.mark i{width:9px;height:9px;border-radius:50%;background:var(--red);display:block}
+.bar nav{display:flex;gap:clamp(14px,2vw,30px);font-size:13.5px;color:var(--grey)}
+.bar nav a:hover{color:var(--ink)}
+.bar .tel{display:none}
+.bar .call{display:inline-flex;align-items:center;min-height:44px;gap:8px;font-size:13.5px;
+  font-weight:500;border-bottom:1px solid var(--line)}
+
+/* ── hero ────────────────────────────────────────────── */
+.hero{padding:clamp(40px,6vw,84px) 0 clamp(28px,4vw,52px)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;
+  gap:clamp(16px,3vw,40px);align-items:start}
+.where{margin:0;padding-top:clamp(6px,1.4vw,18px);font-size:13px;line-height:1.75;
+  color:var(--grey);text-align:right}
+.where a{color:var(--ink);font-weight:500;border-bottom:1px solid var(--line);
+  padding-bottom:1px}
+h1{font-family:var(--serif);font-size:clamp(52px,10.4vw,152px);line-height:.9;
+  letter-spacing:-.028em}
+h1 .row{display:block}
+.pillwin{display:inline-block;vertical-align:baseline;position:relative;top:.06em;
+  height:.66em;width:2.05em;border-radius:999px;overflow:hidden;background:var(--wash);
+  margin:0 .06em 0 .1em;
+  transition:width .85s cubic-bezier(.2,.7,.2,1)}
+.pillwin img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.06)}
+.js .pillwin{width:.12em}
+.js.ready .pillwin{width:2.05em}
+.lede{margin:clamp(22px,2.6vw,34px) 0 0;font-size:clamp(15px,1.35vw,19px);
+  line-height:1.55;color:var(--grey);max-width:52ch}
+.acts{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:clamp(24px,3vw,36px)}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--red);color:#fff;
+  border-radius:999px;padding:15px 26px;font-size:14.5px;font-weight:500;min-height:52px}
+.btn:hover{background:#a90d26}
+.link{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;
+  border-bottom:1px solid var(--line)}
+.facts{list-style:none;margin:clamp(30px,4vw,50px) 0 0;padding:clamp(16px,2vw,22px) 0 0;
+  border-top:1px solid var(--line);display:flex;gap:clamp(18px,4vw,54px);flex-wrap:wrap;
+  font-size:13.5px;color:var(--grey)}
+.facts b{display:block;color:var(--ink);font-weight:500;font-size:14.5px;margin-bottom:2px}
+
+/* ── services ────────────────────────────────────────── */
+.rail-sec{background:var(--wash);padding:clamp(46px,6vw,84px) 0}
+.sechead{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  flex-wrap:wrap;margin-bottom:clamp(22px,3vw,34px)}
+.sechead h2{font-family:var(--serif);font-size:clamp(30px,4vw,54px);line-height:1;
+  letter-spacing:-.02em}
+.sechead p{margin:0;font-size:13.5px;line-height:1.55;color:var(--grey);max-width:34ch}
+.triptych{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(8px,1.2vw,14px);margin-bottom:clamp(26px,3.6vw,46px)}
+.triptych figure{margin:0;aspect-ratio:4/5;border-radius:14px;overflow:hidden;
+  background:#dfe8ee}
+.triptych img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.tlist{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px)}
+.tlist article{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(10px,1.2vw,16px);
+  padding:18px 0;border-top:1px solid var(--line)}
+.tlist .n{font-size:12px;line-height:1.6;color:var(--blue-deep);
+  font-variant-numeric:tabular-nums}
+.tlist h3{font-size:clamp(17px,1.7vw,20px);font-weight:500;letter-spacing:-.01em}
+.tlist p{margin:5px 0 0;font-size:13.5px;line-height:1.55;color:var(--grey);max-width:36ch}
+
+/* ── cost panel ──────────────────────────────────────── */
+.cost{padding:clamp(46px,6vw,84px) 0}
+.panel{background:var(--ink);color:#fff;border-radius:calc(var(--r) * 1.6);
+  padding:clamp(26px,4vw,54px);display:grid;
+  grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,60px)}
+.panel>div:first-child{display:flex;flex-direction:column}
+.panel .foot{margin:auto 0 0;padding-top:20px;font-size:13.5px;line-height:1.6;
+  color:#b9c9d4;max-width:32ch}
+.panel h2{font-family:var(--serif);font-size:clamp(28px,3.4vw,46px);line-height:1.02;
+  letter-spacing:-.02em}
+.panel .note{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:#b9c9d4;max-width:32ch}
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(18px,3vw,40px);
+  align-content:start}
+.plist div{display:flex;align-items:baseline;justify-content:space-between;gap:14px;
+  padding:15px 0;border-bottom:1px solid rgba(255,255,255,.18);font-size:14px}
+.plist span:first-child{color:#d5e2ea}
+.plist b{font-family:var(--serif);font-size:22px;font-weight:400}
+.plist .all{grid-column:1/-1;border-bottom:0;padding-top:18px;font-size:13.5px;color:#b9c9d4}
+
+/* ── voice ───────────────────────────────────────────── */
+.voice{padding:clamp(40px,5.4vw,74px) 0 clamp(46px,6vw,84px)}
+.voice-in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,56px);
+  align-items:start}
+.score{display:flex;flex-direction:column;gap:6px}
+.score b{font-family:var(--serif);font-size:clamp(46px,5.6vw,74px);line-height:1;font-weight:400}
+.score span{font-size:13px;color:var(--grey);line-height:1.45}
+blockquote{margin:0;font-family:var(--serif);font-size:clamp(21px,2.7vw,34px);
+  line-height:1.28;letter-spacing:-.015em;max-width:24ch}
+blockquote+p{margin:14px 0 0;font-size:13.5px;color:var(--grey)}
+.quotes{display:grid;gap:24px}
+
+/* ── faq ─────────────────────────────────────────────── */
+.faq{background:var(--wash);padding:clamp(46px,6vw,84px) 0}
+.faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px);
+  align-items:start}
+.faq-grid details{border-bottom:1px solid var(--line)}
+.faq-grid details:first-of-type{border-top:1px solid var(--line)}
+.faq-grid summary{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:17px 0;cursor:pointer;font-size:15.5px;font-weight:500;list-style:none}
+.faq-grid summary::-webkit-details-marker{display:none}
+.faq-grid summary::after{content:"+";font-size:20px;font-weight:400;color:var(--blue-deep);
+  line-height:1;transition:transform .3s}
+.faq-grid details[open] summary::after{transform:rotate(45deg)}
+.faq-grid p{margin:0 0 18px;font-size:13.5px;line-height:1.6;color:var(--grey);max-width:44ch}
+
+/* ── book ────────────────────────────────────────────── */
+.book{padding:clamp(46px,6vw,84px) 0 clamp(40px,5vw,70px)}
+.book-in{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);
+  gap:clamp(26px,4vw,64px);align-items:start}
+.book h2{font-family:var(--serif);font-size:clamp(30px,3.6vw,50px);line-height:1.02;
+  letter-spacing:-.02em}
+.book .tel{display:inline-block;margin-top:14px;font-family:var(--serif);font-size:26px;
+  border-bottom:1px solid var(--line)}
+.book dl{margin:clamp(22px,3vw,32px) 0 0;border-top:1px solid var(--line)}
+.book dl div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;
+  border-bottom:1px solid var(--line);font-size:13.5px;color:var(--grey)}
+.book dd{margin:0;color:var(--ink)}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12.5px;color:var(--grey)}
+.field input,.field select{font:inherit;font-size:14.5px;color:var(--ink);
+  background:var(--wash);border:1px solid transparent;border-radius:12px;
+  padding:13px 14px;min-height:50px}
+.field input:focus,.field select:focus{background:#fff;border-color:var(--blue-deep)}
+form .btn{grid-column:1/-1;justify-self:start;border:0;cursor:pointer;font:inherit;
+  font-size:14.5px;font-weight:500}
+form .note{grid-column:1/-1;margin:0;font-size:12.5px;line-height:1.55;color:var(--grey)}
+
+/* ── footer ──────────────────────────────────────────── */
+footer{border-top:1px solid var(--line);padding:26px 0 30px}
+.f-in{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  font-size:13px;color:var(--grey)}
+.f-in a{border-bottom:1px solid var(--line)}
+
+/* ── mobile action bar ───────────────────────────────── */
+.dock{display:none}
+
+@media (max-width:960px){
+  .panel{grid-template-columns:1fr}
+  .voice-in{grid-template-columns:1fr;gap:20px}
+  .faq-grid{grid-template-columns:1fr}
+  .tlist{grid-template-columns:1fr}
+  .book-in{grid-template-columns:1fr}
+  .bar nav{display:none}
+  .bar .call{display:inline-flex}
+  .hero-top{grid-template-columns:1fr}
+  .where{display:none}
+  .dock{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;gap:10px;
+    padding:10px;background:rgba(255,255,255,.96);border-radius:999px;
+    box-shadow:0 6px 24px rgba(11,44,69,.16);backdrop-filter:blur(8px)}
+  .dock .btn{flex:1;justify-content:center}
+  .dock .ghost{flex:1;display:inline-flex;align-items:center;justify-content:center;
+    min-height:52px;border-radius:999px;border:1px solid var(--line);font-size:14.5px;
+    font-weight:500}
+  body{padding-bottom:86px}
+}
+@media (max-width:620px){
+  form{grid-template-columns:1fr}
+  form .note,.field.full{grid-column:auto}
+  .facts{gap:18px 26px}
+  h1{font-size:clamp(46px,15.5vw,80px)}
+  .plist{grid-template-columns:1fr}
+  .plist .all{grid-column:auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .js .pillwin{width:2.05em}
+}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="#top"><i aria-hidden="true"></i> Australian Dentists Clinic</a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#cost">Prices</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="call" href="tel:+61390880257">(03) 9088 0257</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-top">
+        <h1><span class="row">Calm</span><span class="row"><span class="pillwin"><img
+          src="img/aligners.webp" alt="" width="1200" height="800"></span>dentistry</span></h1>
+        <p class="where">Level 3, 620 Bourke Street<br>Melbourne VIC 3000<br>
+          <a href="tel:+61390880257">(03) 9088 0257</a></p>
+      </div>
+      <p class="lede">General, cosmetic and emergency dentistry, open every day of the week,
+        with the common prices printed rather than quoted at the chair, and health fund rebates
+        claimed at the desk.</p>
+      <div class="acts">
+        <a class="btn" href="#book">Book a visit <span aria-hidden="true">&#8599;</span></a>
+        <a class="link" href="#cost">See what a visit costs</a>
+      </div>
+      <ul class="facts">
+        <li><b>Open</b>Seven days, 9am to 6pm</li>
+        <li><b>Health funds</b>HICAPS at the desk</li>
+        <li><b>First visit</b>$60, check up</li>
+        <li><b>Rating</b>4.9 from 2,120 reviews</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="rail-sec" id="services">
+    <div class="wrap">
+      <div class="sechead">
+        <h2>What the clinic does</h2>
+        <p>Six groups of treatment, everything from a check up to a replacement tooth.</p>
+      </div>
+      <div class="triptych">
+        <figure><img src="img/aligners.webp" alt="A clear aligner being fitted" width="1200" height="800"></figure>
+        <figure><img src="img/reception.webp" alt="The treatment room at Bourke Street" width="1600" height="1070"></figure>
+        <figure><img src="img/consult.webp" alt="A dentist reading a panoramic x-ray" width="1200" height="800"></figure>
+      </div>
+      <div class="tlist">
+        <article><span class="n">01</span><div>
+          <h3>Check ups and cleans</h3>
+          <p>Exam, x-rays when they are needed, a scale and clean, and a plan you leave with.</p>
+        </div></article>
+        <article><span class="n">02</span><div>
+          <h3>Fillings and root canal</h3>
+          <p>Tooth-coloured fillings, and root canal work that clears an infection and keeps the
+            tooth.</p>
+        </div></article>
+        <article><span class="n">03</span><div>
+          <h3>Crowns and veneers</h3>
+          <p>A cap over a cracked tooth, and a facing over a chipped or stained one.</p>
+        </div></article>
+        <article><span class="n">04</span><div>
+          <h3>Implants</h3>
+          <p>A replacement tooth set into the jaw, planned from the scan before it is made.</p>
+        </div></article>
+        <article><span class="n">05</span><div>
+          <h3>Wisdom teeth</h3>
+          <p>Back teeth removed when there is no room for them, assessed and imaged first.</p>
+        </div></article>
+        <article><span class="n">06</span><div>
+          <h3>Aligners and whitening</h3>
+          <p>Clear aligners instead of braces, and whitening done as one course, at home.</p>
+        </div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cost" id="cost">
+    <div class="wrap">
+      <div class="panel">
+        <div>
+          <h2>What a visit costs</h2>
+          <p class="note">Published prices, not quotes. Health fund rebates come off at the desk,
+            through HICAPS.</p>
+          <p class="foot">Longer treatment can be split over a payment plan. Ask at the check up,
+            before anything is booked.</p>
+        </div>
+        <div class="plist">
+          <div><span>Check up</span><b>$60</b></div>
+          <div><span>Check up and clean</span><b>$99</b></div>
+          <div><span>Whitening</span><b>$449</b></div>
+          <div><span>Clear aligners, from</span><b>$4,999</b></div>
+          <div class="all">Anything outside this list is quoted at the check up, before it starts.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="voice" id="reviews">
+    <div class="wrap voice-in">
+      <div class="score">
+        <b>4.9</b>
+        <span>2,120 Google reviews<br>December 2026</span>
+      </div>
+      <div class="quotes">
+        <blockquote>&ldquo;Staff are very polite and caring. Detailed explanations of my options
+          without any hard sell.&rdquo;</blockquote>
+        <p>Melanie M, Google review</p>
+        <blockquote style="font-size:clamp(18px,2.1vw,25px)">&ldquo;For someone that is scared of
+          the dentist I felt very comfortable.&rdquo;</blockquote>
+        <p>Jenna V, Google review</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap">
+      <div class="sechead">
+        <h2>Questions people ask</h2>
+        <p>Eight of them, answered plainly.</p>
+      </div>
+      <div class="faq-grid">
+        <div>
+          <details open>
+            <summary>Where is the clinic?</summary>
+            <p>Level 3, 620 Bourke Street, Melbourne VIC 3000. It is the same building as the
+              Bourke Street entrance, one level up.</p>
+          </details>
+          <details>
+            <summary>What services do you offer?</summary>
+            <p>General, cosmetic and emergency dentistry: check ups, cleans, fillings, crowns,
+              veneers, implants, wisdom teeth, root canal work, whitening and clear aligners.</p>
+          </details>
+          <details>
+            <summary>What payment options are there?</summary>
+            <p>Card and cash at the desk, with the fund rebate claimed through HICAPS before you
+              leave. Longer treatment can be split over a payment plan, ask when you book.</p>
+          </details>
+          <details>
+            <summary>Can I be seen for an emergency?</summary>
+            <p>The clinic opens seven days, 9am to 6pm, and keeps slots back for pain each day.
+              Call rather than use the form if you are in pain now.</p>
+          </details>
+        </div>
+        <div>
+          <details>
+            <summary>How often should I visit?</summary>
+            <p>Every six months for most people. With gum problems, a history of decay or smoking,
+              the dentist will suggest a shorter gap.</p>
+          </details>
+          <details>
+            <summary>How much is a check up?</summary>
+            <p>$60. A check up with a scale and clean is $99.</p>
+          </details>
+          <details>
+            <summary>What if I am nervous?</summary>
+            <p>Say so when you book, so the appointment is set aside for it. Treatment can be
+              paced and stopped when you need it stopped, and you can bring someone with you.</p>
+          </details>
+          <details>
+            <summary>Do you bulk bill?</summary>
+            <p>Not for most adults. The clinic bulk bills Department of Veterans' Affairs patients,
+              and children aged 2 to 17 in eligible families are seen at no cost. Everyone else
+              pays, with the fund rebate claimed at the desk.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="book" id="book">
+    <div class="wrap book-in">
+      <div>
+        <h2>Book a visit</h2>
+        <a class="tel" href="tel:+61390880257">(03) 9088 0257</a>
+        <dl>
+          <div><dt>Open</dt><dd>Seven days, 9am to 6pm</dd></div>
+          <div><dt>Address</dt><dd>Level 3, 620 Bourke Street</dd></div>
+          <div><dt>Health funds</dt><dd>HICAPS at the desk</dd></div>
+        </dl>
+      </div>
+      <form>
+        <div class="field"><label for="p-name">Name</label>
+          <input id="p-name" name="name" type="text" autocomplete="name" required></div>
+        <div class="field"><label for="p-phone">Phone</label>
+          <input id="p-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        <div class="field full"><label for="p-email">Email</label>
+          <input id="p-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="p-day">Preferred day</label>
+          <input id="p-day" name="day" type="date"></div>
+        <div class="field"><label for="p-need">What you need</label>
+          <select id="p-need" name="need">
+            <option>Check up, $60</option>
+            <option>Check up and clean, $99</option>
+            <option>Whitening, $449</option>
+            <option>Clear aligners</option>
+            <option>In pain today</option>
+            <option>Something else</option>
+          </select></div>
+        <button class="btn" type="submit">Request this time</button>
+        <p class="note" id="pnote" role="status">A layout concept, so the form does not send
+          anywhere. On the real site it would land in the clinic's booking inbox.</p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap f-in">
+    <span>Level 3, 620 Bourke Street, Melbourne VIC 3000</span>
+    <span><a href="tel:+61390880257">(03) 9088 0257</a></span>
+    <span>Third layout concept, not the clinic's live site</span>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="ghost" href="tel:+61390880257">Call</a>
+  <a class="btn" href="#book">Book a visit</a>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  requestAnimationFrame(function(){ root.classList.add('ready'); });
+
+  var form=document.querySelector('form');
+  if(form) form.addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('pnote').textContent=
+      'Nothing was sent. This is a layout concept; on the real site this would go to the clinic.';
+  });
+})();
+</script>
+</body>
+</html>
