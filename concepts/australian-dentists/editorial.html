@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bourke Street, second layout concept for Australian Dentists Clinic</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="A second layout concept for the Australian Dentists Clinic on Bourke Street, Melbourne. Built by Arnel Colar as a work sample.">
+<meta property="og:title" content="Bourke Street, second layout concept">
+<meta property="og:description" content="An editorial alternative to the clinic's current page. Work sample, not the live site.">
+<meta property="og:type" content="website">
+<meta name="description" content="A quiet, seven-day dental practice on Level 3, 620 Bourke Street, Melbourne. General, cosmetic and emergency dentistry, prices published, HICAPS at the desk.">
+<link rel="preload" href="fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Instrument Sans";src:url("fonts/instrument-sans.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url("fonts/instrument-serif.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+
+:root{
+  --paper:#e9ecef;
+  --paper-2:#d6dade;
+  --ink:#0b1218;
+  --grey:#4a545c;
+  --grey-lt:#8a949b;
+  --line:rgba(11,18,24,.22);
+  --line-inv:rgba(255,255,255,.22);
+  --inv:#f2f5f7;
+  --red:#c8102e;
+  --sans:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  --serif:"Instrument Serif",Georgia,serif;
+  --gut:clamp(18px,4vw,57px);
+  --max:1440px;
+}
+html,body{background:var(--paper)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,p,figure,blockquote,dl,dd,ul{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.shell{max-width:var(--max);margin:0 auto;padding-inline:var(--gut)}
+.mono{font-variant-numeric:tabular-nums}
+
+/* ── hero ───────────────────────────────────────────────── */
+.hero{position:relative;min-height:min(100svh,938px);padding-bottom:clamp(40px,6vw,64px)}
+.hero-in{position:relative;max-width:var(--max);margin:0 auto;padding:0 var(--gut);
+  min-height:min(100svh,938px);display:grid;
+  grid-template-columns:minmax(0,1fr) clamp(200px,22vw,300px);
+  grid-template-rows:auto auto auto 1fr auto;column-gap:clamp(20px,3vw,48px)}
+
+/* the photo, masked into the paper */
+.hero-fig{position:absolute;left:50%;top:clamp(90px,17vw,232px);transform:translateX(-18%);
+  width:clamp(320px,46vw,720px);height:min(62svh,660px);z-index:1;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.hero-fig::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,var(--paper) 0,rgba(233,236,239,0) 11%),
+    linear-gradient(0deg,var(--paper) 0,rgba(233,236,239,0) 16%)}
+.hero-fig img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.04)}
+
+.top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;
+  gap:16px;padding-top:clamp(18px,2.4vw,26px);position:relative;z-index:3}
+
+/* segmented nav with a sliding pill */
+.nav{position:relative;display:flex;align-items:center;gap:2px;padding:5px;
+  background:rgba(255,255,255,.9);border-radius:999px;
+  box-shadow:0 1px 0 rgba(11,18,24,.06),0 8px 24px -18px rgba(11,18,24,.5)}
+.nav-pill{position:absolute;top:5px;left:5px;height:calc(100% - 10px);border-radius:999px;
+  background:var(--ink);transition:transform .42s cubic-bezier(.2,.7,.2,1),width .42s cubic-bezier(.2,.7,.2,1)}
+.nav a{position:relative;z-index:1;padding:9px 15px;border-radius:999px;font-size:13.5px;
+  font-weight:500;color:var(--grey);transition:color .3s;white-space:nowrap}
+.nav a:hover,.nav a.on{color:#fff}
+
+.top-right{display:flex;align-items:center;gap:clamp(12px,1.6vw,22px)}
+.today{text-align:right;font-size:12.5px;line-height:1.45;color:var(--grey)}
+.today b{display:block;font-weight:500;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--ink);color:var(--inv);
+  padding:13px 18px;border-radius:2px;font-size:13.5px;font-weight:500;
+  transition:background .25s,transform .25s}
+.btn:hover{background:#1d2c36;transform:translateY(-1px)}
+.btn .ar{font-size:13px}
+.btn.square{width:44px;height:44px;padding:0;justify-content:center}
+
+/* title */
+.title{grid-column:1/2;grid-row:2;align-self:start;position:relative;z-index:3;
+  padding-top:clamp(30px,5.5vw,74px)}
+.title h1{font-size:clamp(56px,8.6vw,124px);line-height:.86;letter-spacing:-.055em;
+  font-weight:700;text-transform:uppercase}
+.title h1 span{display:block;overflow:hidden}
+.title h1 i{display:block;font-style:normal;transform:translateY(105%)}
+.js .title h1 i{animation:rise 1s cubic-bezier(.2,.7,.2,1) forwards}
+.js .title h1 span:nth-child(2) i{animation-delay:.11s}
+@keyframes rise{to{transform:none}}
+.title .yr{font-family:var(--serif);font-size:clamp(18px,2.1vw,30px);letter-spacing:-.01em;
+  color:var(--grey);margin-top:10px;margin-left:.3em}
+
+.about{grid-column:1/2;grid-row:3;align-self:end;position:relative;z-index:3;
+  padding-top:clamp(18px,2.6vw,30px);max-width:32ch}
+.about .tag{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--grey);
+  margin-bottom:10px}
+.about .tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red)}
+.about p{font-size:14.5px;line-height:1.62;color:#2a353d}
+.about .btn{margin-top:16px}
+
+/* stats frame */
+.frame{grid-column:1/2;grid-row:4;align-self:end;position:relative;z-index:3;
+  display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:8px;max-width:520px;
+  margin-top:clamp(24px,3.4vw,40px)}
+.card{display:block;border-radius:3px;overflow:hidden;position:relative}
+.card.dark{background:var(--ink);color:var(--inv);padding:18px 18px 0;
+  display:flex;flex-direction:column;justify-content:space-between;min-height:206px}
+.stat{display:flex;align-items:baseline;gap:8px}
+.stat b{font-size:clamp(34px,3.6vw,44px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.stat span{font-size:12.5px;color:#aeb9c1}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.chips span{font-size:12px;padding:4px 8px;border:1px solid rgba(255,255,255,.26);
+  border-radius:999px;color:#cfd8de}
+.card.dark .bar{margin:16px -18px 0;padding:12px 18px;background:var(--inv);color:var(--ink);
+  font-size:13px;font-weight:500;display:flex;justify-content:space-between;align-items:center}
+.card.photo{min-height:206px}
+.card.photo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05)}
+.card.photo .meta{position:absolute;inset:auto 0 0;padding:11px 12px;color:#fff;font-size:12px;
+  background:linear-gradient(180deg,transparent,rgba(6,12,17,.78))}
+.card.photo .cap{position:absolute;top:10px;left:12px;z-index:2;color:#fff;font-size:12px;background:rgba(11,18,24,.78);padding:5px 8px;border-radius:2px}
+
+/* right column */
+.side::before{content:"";position:absolute;z-index:-1;left:-70px;right:calc(-1 * var(--gut));
+  top:-14px;bottom:-14px;background:linear-gradient(90deg,rgba(233,236,239,0),var(--paper) 30%)}
+.side{isolation:isolate;grid-column:2/3;grid-row:2/5;align-self:start;justify-self:end;position:relative;z-index:3;
+  padding-top:clamp(30px,5.5vw,74px);display:flex;flex-direction:column;gap:clamp(18px,3vw,34px);
+  align-items:flex-end;text-align:right;width:100%}
+.pill-glass{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border-radius:999px;
+  background:rgba(255,255,255,.6);border:1px solid rgba(11,18,24,.1);
+  backdrop-filter:blur(10px);font-size:12.5px;font-weight:500}
+.pill-glass i{width:18px;height:18px;border-radius:50%;background:var(--ink);color:#fff;
+  display:grid;place-items:center;font-size:10px;font-style:normal}
+.open-txt{font-size:13px;color:var(--grey);line-height:1.5}
+.open-txt b{display:block;color:var(--ink);font-weight:500}
+.outnow{display:block;width:100%;max-width:250px}
+.outnow .lbl{display:flex;justify-content:space-between;font-size:12px;color:var(--ink);
+  padding-bottom:8px;border-bottom:1px solid var(--line)}
+.outnow .card{height:clamp(120px,14vw,196px);margin-top:10px}
+.outnow .card img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.outnow:hover .card img{transform:scale(1.06)}
+.outnow .go{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;
+  background:rgba(255,255,255,.85);display:grid;place-items:center;font-size:12px;
+  transition:transform .4s}
+.outnow:hover .go{transform:rotate(45deg)}
+.prog{height:2px;background:rgba(11,18,24,.2);margin-top:10px}
+.prog i{display:block;height:100%;width:0;background:var(--ink);
+  transition:width 1.1s cubic-bezier(.2,.7,.2,1) .5s}
+.plate{position:absolute;left:62%;top:60%;transform:translate(-50%,-50%);z-index:4;
+  display:flex;align-items:center;gap:10px;padding:11px 16px;border-radius:2px;
+  background:rgba(8,14,19,.72);backdrop-filter:blur(14px);color:#fff}
+.plate svg{width:21px;height:24px;opacity:.9}
+.plate b{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.plate span{font-size:12px;color:#b9c4cb;letter-spacing:.06em}
+.address{grid-column:1/-1;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  border-top:1px solid var(--line);margin-top:clamp(22px,3vw,32px);padding-top:12px;
+  font-size:12px;color:var(--grey);position:relative;z-index:2}
+
+/* ── bar ────────────────────────────────────────────────── */
+.bar-strip{background:#000;color:var(--inv);border-bottom:1px solid var(--line-inv)}
+.bar-in{max-width:var(--max);margin:0 auto;padding:0 var(--gut);height:96px;display:flex;
+  align-items:center;justify-content:space-between;gap:16px;
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#8d97 9e}
+.bar-in{color:#8d979e}
+.bar-in b{color:var(--inv);font-weight:500}
+.bar-mid{display:flex;align-items:center;gap:10px}
+.bar-mid .rnd{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.4);
+  display:grid;place-items:center}
+.bar-mid .rnd svg{width:11px;height:11px;stroke:currentColor}
+
+/* ── statement ──────────────────────────────────────────── */
+.statement{background:#000;color:var(--inv);padding:clamp(64px,9vw,130px) 0 clamp(48px,6vw,90px)}
+.statement-in{max-width:830px;margin:0 auto;padding-inline:var(--gut);text-align:center}
+.statement p.big{font-size:clamp(23px,3.55vw,52px);line-height:1.33;letter-spacing:-.028em;
+  font-weight:400;text-wrap:pretty}
+.statement p.big w{color:#98a0a6;transition:color .35s}
+.statement p.big w.on{color:var(--inv)}
+.statement .sub{margin:clamp(34px,5vw,64px) auto 0;font-size:clamp(16px,1.6vw,23px);
+  line-height:1.55;color:var(--inv);max-width:46ch}
+.statement .sub em{font-style:normal;color:#98a0a6}
+
+/* ── trust panel ────────────────────────────────────────── */
+.trust{background:#000;color:var(--inv);padding:0 0 clamp(60px,8vw,120px)}
+.trust-in{max-width:1302px;margin:0 auto;padding:clamp(28px,4vw,44px);
+  border:1px solid rgba(255,255,255,.26);border-radius:12px;
+  display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.28fr);
+  gap:clamp(24px,4vw,48px);align-items:start}
+.trust h2{font-size:clamp(28px,3.9vw,55px);line-height:1.05;letter-spacing:-.035em;font-weight:500;
+  max-width:12ch}
+.trust .lede{font-size:14.5px;line-height:1.65;color:#a7b1b8;margin-top:16px;max-width:38ch}
+.trust .glance{margin-top:clamp(22px,3.2vw,36px);border-top:1px solid rgba(255,255,255,.16)}
+.trust .glance div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;
+  border-bottom:1px solid rgba(255,255,255,.16);font-size:13px;line-height:1.4}
+.trust .glance dt{color:#bcc7ce}
+.trust .glance dd{margin:0;color:var(--inv);text-align:right}
+.tiles{display:flex;gap:10px;margin-top:22px}
+.tile{width:80px;height:80px;border-radius:12px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);
+  display:grid;place-items:center;color:#fff}
+.tile svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.4}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tcard{border-radius:8px;overflow:hidden;position:relative;min-height:280px;
+  display:flex;flex-direction:column;justify-content:space-between;padding:18px;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.tcard:hover{transform:translateY(-6px)}
+.tcard.light{background:#eef1f4;color:var(--ink)}
+.tcard.dark{background:#191f24;color:var(--inv)}
+.tcard.dark p{color:#bcc7ce}
+.tcard .big{font-size:clamp(30px,3.2vw,43px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.tcard .cap{font-size:12.5px;color:#48525a}
+.tcard.dark .cap{color:#bcc7ce}
+.tcard blockquote{font-family:var(--serif);font-size:19px;line-height:1.34;letter-spacing:-.01em}
+.tcard blockquote+p{margin-top:10px;font-size:11.5px;color:#5c666e}
+.tcard .stack{display:flex;flex-direction:column;gap:12px}
+.tcard .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tcard .sevenday{display:flex;gap:3px;margin-top:12px}
+.tcard .sevenday i{flex:1;height:26px;background:#333c43;border-radius:1px;
+  display:grid;place-items:center;font-size:9.5px;color:#d8e0e5;font-style:normal}
+.tcard .sevenday i.on{background:#e7ecf0;color:#0b1218}
+.tcard.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;
+  justify-content:space-between;gap:16px;padding:16px 18px;background:#0d1216;
+  border:1px solid rgba(255,255,255,.14)}
+.tcard.wide .price{font-family:var(--serif);font-size:26px;letter-spacing:-.01em}
+.tcard.wide .txt{font-size:12.5px;color:#9aa5ac}
+.tcard.wide a{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;
+  border-bottom:1px solid rgba(255,255,255,.4);padding-bottom:3px}
+
+/* ── footer ─────────────────────────────────────────────── */
+footer{background:#000;color:var(--inv);padding:0 0 30px}
+.f-in{max-width:var(--max);margin:0 auto;padding:26px var(--gut) 0;
+  border-top:1px solid var(--line-inv);display:flex;justify-content:space-between;
+  gap:18px;flex-wrap:wrap;font-size:12.5px;color:#8d979e}
+.f-in a{border-bottom:1px solid rgba(255,255,255,.34);color:var(--inv);
+  display:inline-block;padding-block:2px}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(14px);
+  transition:opacity .8s cubic-bezier(.2,.7,.2,1) var(--rd,0s),transform .8s cubic-bezier(.2,.7,.2,1) var(--rd,0s)}
+.js .rv.in{opacity:1;transform:none}
+.js .hero-fig{opacity:0;filter:blur(6px)}
+.js.ready .hero-fig{opacity:1;filter:none;transition:opacity 1.3s ease,filter 1.3s ease}
+.js.ready .hero-fig img{transform:translateY(14px)}
+.js.ready .hero-fig{overflow:hidden}
+
+@media (max-width:1020px){
+  .hero-in{grid-template-columns:1fr}
+  .hero-fig{position:relative;left:auto;top:auto;transform:none;width:100%;height:62vw;
+    min-height:220px;order:5;margin-top:26px;margin-inline:calc(-1 * var(--gut));
+    -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 90%,transparent 100%);
+    mask-image:linear-gradient(180deg,transparent 0,#000 9%,#000 90%,transparent 100%)}
+  .hero-fig::after{display:none}
+  .bar-strip{display:none}
+  .title,.about,.frame,.side{grid-column:1/-1;grid-row:auto}
+  .side{align-items:flex-start;text-align:left;padding-top:26px;gap:20px}
+  .side::before{display:none}
+  .outnow{max-width:100%}
+  .plate{display:none}
+  .trust-in{grid-template-columns:1fr}
+  .frame{max-width:100%}
+  .nav a{padding:8px 12px;font-size:13px}
+}
+@media (max-width:640px){
+  .nav a span.long{display:none}
+  .top-right{display:none}
+  .cap,.card.photo .cap,.card.photo .meta,.chips span,.tcard .cap,
+  .tcard blockquote+p{font-size:12px}
+  .address,.address span,.yr{font-size:12px}
+  .bar-in span:not(.bar-mid){display:none}
+  .title h1{font-size:clamp(48px,15vw,80px)}
+  .cards{grid-template-columns:1fr}
+  .tcard{min-height:0}
+  .tcard.wide{flex-direction:column;align-items:flex-start}
+  .bar-in{height:72px;font-size:12px;letter-spacing:.08em}
+  .address{font-size:11.5px;gap:10px}
+  .statement p.big{text-align:left}
+  .statement-in{text-align:left}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .js .rv,.js .title h1 i{opacity:1;transform:none}
+  .js .hero-fig{opacity:1;filter:none}
+}
+</style>
+</head>
+<body>
+
+<main>
+  <section class="hero">
+    <div class="hero-in">
+      <figure class="hero-fig">
+        <img src="img/consult.webp" alt="A dentist explaining a treatment plan to a patient" width="1200" height="800" fetchpriority="high">
+      </figure>
+
+      <div class="top">
+        <nav class="nav" aria-label="Main">
+          <span class="nav-pill" aria-hidden="true"></span>
+          <a href="#top" class="on">Clinic</a>
+          <a href="#services">Treatments</a>
+          <a href="#prices">Prices</a>
+          <a href="#book">Book</a>
+        </nav>
+        <div class="top-right">
+          <p class="today"><b>Open today</b>9am to 6pm, seven days</p>
+          <a class="btn" href="#book">Book a visit <span class="ar" aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+
+      <div class="title" id="top">
+        <h1><span><i>Calm</i></span><span><i>Dentistry</i></span></h1>
+        <p class="yr">(Level 3, 620 Bourke Street)</p>
+      </div>
+
+      <div class="about rv">
+        <p class="tag">The practice</p>
+        <p>Level 3, 620 Bourke Street. General, cosmetic and emergency dentistry, open every day of
+          the week, with the price of the common visits written down before you sit in the chair.</p>
+        <a class="btn" href="#book">Book a visit <span class="ar" aria-hidden="true">&#8599;</span></a>
+      </div>
+
+      <div class="side rv" style="--rd:.1s">
+        <span class="pill-glass"><i aria-hidden="true">&#10003;</i> HICAPS at the desk</span>
+        <p class="open-txt"><b>We are open</b>seven days, 9am to 6pm</p>
+        <a class="outnow" href="#book">
+          <span class="lbl"><span>Today</span><span>Same day</span></span>
+          <span class="card photo">
+            <img src="img/dentist.webp" alt="A dentist at the Bourke Street practice" width="1200" height="800" loading="lazy">
+            <span class="cap">Emergency dentist</span>
+            <span class="go" aria-hidden="true">&#8599;</span>
+          </span>
+          <span class="prog" aria-hidden="true"><i id="prog"></i></span>
+        </a>
+      </div>
+
+      <div class="frame rv" style="--rd:.22s">
+        <div class="card dark">
+          <div>
+            <p class="stat"><b id="rating">4.9</b><span>Google rating<br>2,120 reviews</span></p>
+            <div class="chips" id="chips">
+              <span>General</span><span>Cosmetic</span><span>Emergency</span>
+              <span>Aligners</span><span>Hygiene</span>
+            </div>
+          </div>
+          <p class="bar"><span>Book a visit</span><span aria-hidden="true">&#8599;</span></p>
+        </div>
+        <div class="card photo">
+          <img src="img/reception.webp" alt="Reception at the Bourke Street clinic" width="1600" height="1070" loading="lazy">
+          <span class="cap">Level 3</span>
+          <span class="meta" id="visits">First visit $60</span>
+        </div>
+      </div>
+
+      <div class="plate">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 0 5 2 5 5 0 4-2 5-2 8 0 2-1 4-1 5M12 3c-3 0-5 2-5 5 0 4 2 5 2 8 0 2-1 4-1 5" fill="none" stroke="#fff" stroke-width="1.5"/></svg>
+        <div>
+          <b>Australian Dentists Clinic</b><br>
+          <span>Level 3, 620 Bourke Street</span>
+        </div>
+      </div>
+
+      <p class="address">
+        <span>Level 3, 620 Bourke Street, Melbourne VIC 3000</span>
+        <span>(03) 9088 0257</span>
+        <span>HICAPS, all major funds</span>
+      </p>
+    </div>
+  </section>
+
+  <div class="bar-strip">
+    <div class="bar-in">
+      <span>Level 3, <b>620 Bourke St</b></span>
+      <span class="bar-mid"><span class="rnd"><svg viewBox="0 0 12 12" fill="none" stroke-width="1.4" aria-hidden="true"><path d="M6 1v10M2 7l4 4 4-4"/></svg></span>Scroll</span>
+      <span><b>Seven days</b>, 9 to 6</span>
+    </div>
+  </div>
+
+  <section class="statement">
+    <div class="statement-in">
+      <p class="big" id="fill">Most people put the dentist off for years, then arrive in pain. So the
+        practice opens seven days, prints the price of a check up, and explains what is happening
+        while it happens.</p>
+      <p class="sub">General, cosmetic and emergency dentistry in the Melbourne CBD.
+        <em>Walk in, or book and we call you back the same day.</em></p>
+    </div>
+  </section>
+
+  <section class="trust" id="services">
+    <div class="trust-in">
+      <div class="rv">
+        <h2>Reviewed by two thousand Melbourne patients</h2>
+        <p class="lede">4.9 out of 5 across 2,120 Google reviews, and the same three things come up:
+          nothing is sold to you, everything is explained, and the weekend appointments cost the
+          same as a Tuesday morning.</p>
+        <dl class="glance">
+          <div><dt>Open</dt><dd>Seven days, 9am to 6pm</dd></div>
+          <div><dt>Health funds</dt><dd>HICAPS at the desk</dd></div>
+          <div><dt>First visit</dt><dd>$60, check up</dd></div>
+        </dl>
+      </div>
+
+      <div class="cards">
+        <div class="tcard light">
+          <div class="stack">
+            <p class="big mono" id="rev">2,120</p>
+            <p class="cap">Google reviews, 4.9 average</p>
+          </div>
+          <p class="cap">Google, December 2026</p>
+        </div>
+
+        <div class="tcard dark">
+          <div>
+            <p class="big">7</p>
+            <p class="cap">Days a week, 9am to 6pm</p>
+            <div class="sevenday" aria-hidden="true">
+              <i class="on">M</i><i class="on">T</i><i class="on">W</i><i class="on">T</i><i class="on">F</i><i class="on">S</i><i class="on">S</i>
+            </div>
+          </div>
+          <p class="cap">Weekend visits at the weekday price</p>
+        </div>
+
+        <div class="tcard dark" style="grid-column:1/-1;min-height:0;padding:18px">
+          <div class="stack">
+            <blockquote>&ldquo;Staff are very polite and caring. Detailed explanations of my options
+              without any hard sell.&rdquo;</blockquote>
+            <p>Melanie M, Google review</p>
+            <blockquote>&ldquo;For someone that is scared of the dentist I felt very comfortable.&rdquo;</blockquote>
+            <p>Jenna V, Google review</p>
+          </div>
+        </div>
+
+        <div class="tcard wide">
+          <span class="price">$60</span>
+          <span class="txt">Check up, first visit<br>Clean and check up $99</span>
+          <a href="#prices">See all prices <span aria-hidden="true">&#8599;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement" id="prices" style="padding-bottom:0">
+    <div class="statement-in" style="max-width:900px">
+      <p class="sub" style="margin-top:0">A check up is <strong>$60</strong>. A check up and clean is
+        <strong>$99</strong>. Whitening is <strong>$449</strong>. Clear aligners start at
+        <strong>$4,999</strong>. Health fund rebates are claimed through HICAPS before you leave the
+        desk.</p>
+    </div>
+  </section>
+
+  <section class="statement" id="book">
+    <div class="statement-in">
+      <p class="big" style="font-size:clamp(22px,2.6vw,34px);letter-spacing:-.02em">
+        Book on <a href="tel:+61390880257" style="border-bottom:1px solid rgba(255,255,255,.4)">(03) 9088 0257</a>,
+        or send the form and we call back the same day to lock the time in.</p>
+      <p class="sub" style="margin-top:26px">
+        <a class="btn" href="tel:+61390880257" style="background:var(--red)">Call the clinic <span class="ar" aria-hidden="true">&#8599;</span></a>
+      </p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-in">
+    <span>Level 3, 620 Bourke Street, Melbourne VIC 3000</span>
+    <span><a href="tel:+61390880257">(03) 9088 0257</a></span>
+    <span>Layout concept, not the clinic's live site &middot; <a href="./">first direction</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  root.classList.add('js');
+  requestAnimationFrame(function(){ root.classList.add('ready'); });
+
+  /* nav pill slides to the hovered or current item */
+  var nav=document.querySelector('.nav'), pill=document.querySelector('.nav-pill');
+  var links=[].slice.call(nav.querySelectorAll('a'));
+  function movePill(el){
+    if(!el) return;
+    pill.style.width=el.offsetWidth+'px';
+    pill.style.transform='translateX('+(el.offsetLeft-5)+'px)';
+  }
+  links.forEach(function(a){
+    a.addEventListener('mouseenter',function(){ movePill(a); });
+    a.addEventListener('focus',function(){ movePill(a); });
+  });
+  nav.addEventListener('mouseleave',function(){ movePill(nav.querySelector('a.on')); });
+  window.addEventListener('load',function(){ movePill(nav.querySelector('a.on')); });
+  movePill(nav.querySelector('a.on'));
+
+  /* reveal on scroll */
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){
+      en.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -10% 0px',threshold:.08});
+    document.querySelectorAll('.rv').forEach(function(e){io.observe(e);});
+  }else{
+    document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in');});
+  }
+
+  /* the statement fills word by word as it crosses the viewport */
+  var fill=document.getElementById('fill');
+  if(fill){
+    var words=fill.textContent.trim().split(/\s+/);
+    fill.textContent='';
+    var spans=words.map(function(w){
+      var s=document.createElement('w');
+      s.textContent=w+' ';
+      fill.appendChild(s);
+      return s;
+    });
+    var ticking=false, lit=0;
+    function paint(){
+      ticking=false;
+      var r=fill.getBoundingClientRect();
+      var vh=window.innerHeight;
+      var total=r.height+vh*0.45;
+      var done=Math.min(Math.max((vh*0.88-r.top)/total,0),1);
+      lit=Math.max(lit,Math.round(done*spans.length*1.25));
+      spans.forEach(function(s,i){ s.classList.toggle('on',i<lit); });
+    }
+    window.addEventListener('scroll',function(){
+      if(!ticking){ ticking=true; requestAnimationFrame(paint); }
+    },{passive:true});
+    window.addEventListener('resize',paint);
+    paint();
+  }
+
+  /* counters */
+  function count(id,to,decimals){
+    var el=document.getElementById(id); if(!el) return;
+    var t0=null, dur=1200;
+    function step(t){
+      if(t0===null) t0=t;
+      var p=Math.min((t-t0)/dur,1);
+      var v=to*(1-Math.pow(1-p,3));
+      el.textContent=decimals?v.toFixed(decimals):Math.round(v).toLocaleString('en-AU');
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var seen={};
+    var co=new IntersectionObserver(function(en){
+      en.forEach(function(e){
+        if(!e.isIntersecting||seen[e.target.id]) return;
+        seen[e.target.id]=1;
+        if(e.target.id==='rev') count('rev',2120,0);
+      });
+    },{threshold:.4});
+    ['rev'].forEach(function(id){ var el=document.getElementById(id); if(el) co.observe(el); });
+  }
+
+  /* progress line under the "Out now" card */
+  var prog=document.getElementById('prog');
+  if(prog) setTimeout(function(){ prog.style.width='64%'; },600);
+})();
+</script>
+</body>
+</html>
